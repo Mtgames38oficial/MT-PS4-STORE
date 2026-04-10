@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta name="google-site-verification" content="e4hKYjXO1PzP2dpw-eLpcSDjKVqQDDvX0wLJJEtGDdA" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>MT PS4 STORE premium</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+<style>
+@import url('https://cdn.fontsource.com/fonts/noto-sans/400.css');
+@import url('https://cdn.fontsource.com/fonts/noto-sans/700.css');
+
+:root {
+--premium-gold: #d4a745;
+--premium-gold-light: #f0d78c;
+--premium-gold-dark: #b8860b;
+--premium-gold-glow: rgba(212, 167, 69, 0.4);
+--premium-black: #0a0a0a;
+--premium-dark: #111111;
+--premium-card: #1a1a1a;
+--premium-surface: #151515;
+--premium-border: rgba(212, 167, 69, 0.2);
+--premium-border-strong: rgba(212, 167, 69, 0.5);
+--premium-gradient: linear-gradient(135deg, #d4a745, #f0d78c, #d4a745);
+--premium-gradient-dark: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+--premium-gradient-header: linear-gradient(180deg, #151515 0%, #0a0a0a 100%);
+--premium-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+--premium-shadow-gold: 0 4px 20px rgba(212, 167, 69, 0.3);
+--premium-text: #e8e0d0;
+--premium-text-dim: #8a8278;
+--premium-text-bright: #ffffff;
+--premium-green: #10b981;
+--premium-red: #ef4444;
+--premium-blue: #3b82f6;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+-webkit-tap-highlight-color: transparent;
+-webkit-user-select: none;
+-moz-user-select: none;
+-ms-user-select: none;
+user-select: none;
+-webkit-touch-callout: none;
+-webkit-user-drag: none;
+}
+
+html { 
+    height: 100%; 
+    overflow-x: hidden; 
+    overflow-y: auto;
+}
+
+body {
+font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+background: var(--premium-black);
+color: var(--premium-text);
+min-height: 100vh;
+overflow-x: hidden;
+overflow-y: auto;
+padding-bottom: 60px;
+-webkit-text-size-adjust: 100%;
+-webkit-overflow-scrolling: touch;
+touch-action: pan-y;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(ellipse at 20% 20%, rgba(212, 167, 69, 0.03) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(212, 167, 69, 0.02) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(240, 215, 140, 0.01) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.login-overlay {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: radial-gradient(ellipse at center, #1a1a1a 0%, #0a0a0a 100%);
+z-index: 10000;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 20px;
+animation: fadeIn 0.3s ease-out;
+overflow-y: auto;
+}
+
+.login-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 30% 30%, rgba(212, 167, 69, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 70% 70%, rgba(212, 167, 69, 0.03) 0%, transparent 40%);
+    pointer-events: none;
+}
+
+.login-modal {
+background: var(--premium-surface);
+border-radius: 24px;
+width: 100%;
+max-width: 400px;
+border: 1px solid var(--premium-border);
+box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(212, 167, 69, 0.05);
+overflow: hidden;
+animation: slideUp 0.4s ease-out;
+max-height: 90vh;
+overflow-y: auto;
+-webkit-overflow-scrolling: touch;
+position: relative;
+z-index: 1;
+}
+
+.login-modal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--premium-gradient);
+}
+
+.login-header {
+background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+padding: 30px 20px;
+text-align: center;
+border-bottom: 1px solid var(--premium-border);
+position: relative;
+}
+
+.login-logo img {
+width: 70px;
+height: 70px;
+border-radius: 16px;
+margin-bottom: 12px;
+box-shadow: 0 8px 25px rgba(212, 167, 69, 0.2);
+border: 1px solid var(--premium-border);
+}
+
+.login-logo h1 {
+font-size: 20px;
+background: var(--premium-gradient);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+margin-bottom: 4px;
+letter-spacing: 1px;
+}
+
+.login-logo p {
+color: var(--premium-text-dim);
+font-size: 11px;
+}
+
+.login-body {
+padding: 25px;
+}
+
+.login-input-group {
+position: relative;
+margin-bottom: 18px;
+}
+
+.login-input-group i {
+position: absolute;
+left: 15px;
+top: 50%;
+transform: translateY(-50%);
+color: var(--premium-gold);
+font-size: 16px;
+}
+
+.login-input-group input {
+width: 100%;
+padding: 12px 16px 12px 45px;
+border-radius: 12px;
+border: 1px solid var(--premium-border);
+background: #1a1a1a;
+color: var(--premium-text-bright);
+font-size: 16px;
+transition: all 0.2s;
+min-height: 48px;
+}
+
+.login-input-group input:focus {
+outline: none;
+border-color: var(--premium-gold);
+box-shadow: 0 0 0 3px rgba(212, 167, 69, 0.15);
+}
+
+.login-input-group input::placeholder {
+color: #555;
+}
+
+.login-btn {
+width: 100%;
+padding: 14px;
+border-radius: 12px;
+background: var(--premium-gradient);
+border: none;
+color: #0a0a0a;
+font-weight: 800;
+font-size: 16px;
+cursor: pointer;
+margin-top: 8px;
+transition: all 0.2s;
+min-height: 48px;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+letter-spacing: 1px;
+}
+
+.login-btn:hover {
+transform: translateY(-2px);
+box-shadow: var(--premium-shadow-gold);
+}
+
+.login-btn:active {
+transform: scale(0.98);
+}
+
+.login-btn:disabled {
+opacity: 0.6;
+cursor: not-allowed;
+transform: none;
+}
+
+.login-toggle {
+text-align: center;
+margin-top: 18px;
+color: var(--premium-text-dim);
+font-size: 13px;
+}
+
+.login-toggle a {
+color: var(--premium-gold);
+text-decoration: none;
+cursor: pointer;
+font-weight: 600;
+}
+
+.login-toggle a:hover {
+text-decoration: underline;
+}
+
+.login-message {
+margin-bottom: 18px;
+}
+
+.login-message .error-message {
+background: rgba(239, 68, 68, 0.1);
+border: 1px solid rgba(239, 68, 68, 0.3);
+border-radius: 10px;
+padding: 10px;
+color: var(--premium-red);
+font-size: 12px;
+text-align: center;
+}
+
+.login-message .success-message {
+background: rgba(16, 185, 129, 0.1);
+border: 1px solid rgba(16, 185, 129, 0.3);
+border-radius: 10px;
+padding: 10px;
+color: var(--premium-green);
+font-size: 12px;
+text-align: center;
+}
+
+.login-message .pending-message {
+background: rgba(212, 167, 69, 0.1);
+border: 1px solid rgba(212, 167, 69, 0.3);
+border-radius: 10px;
+padding: 10px;
+color: var(--premium-gold);
+font-size: 12px;
+text-align: center;
+}
+
+.days-left {
+font-size: 11px;
+color: #10b981;
+background: rgba(16, 185, 129, 0.15);
+padding: 5px 10px;
+border-radius: 16px;
+border: 1px solid rgba(16, 185, 129, 0.3);
+white-space: nowrap;
+display: inline-flex;
+align-items: center;
+gap: 5px;
+font-weight: 600;
+}
+
+.days-left.warning {
+color: #f59e0b;
+border-color: rgba(245, 158, 11, 0.3);
+background: rgba(245, 158, 11, 0.1);
+}
+
+.days-left.critical {
+color: #ef4444;
+border-color: rgba(239, 68, 68, 0.3);
+background: rgba(239, 68, 68, 0.1);
+}
+
+@keyframes slideUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+@keyframes goldPulse {
+    0%, 100% { filter: drop-shadow(0 0 3px rgba(212, 167, 69, 0.3)); }
+    50% { filter: drop-shadow(0 0 8px rgba(212, 167, 69, 0.6)); }
+}
+
+header {
+background: var(--premium-gradient-header);
+padding: 12px 16px;
+position: sticky;
+top: 0;
+z-index: 100;
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-bottom: 1px solid var(--premium-border);
+min-height: 60px;
+box-shadow: 0 4px 30px rgba(0,0,0,0.6);
+}
+
+.ps4-brand { display: flex; align-items: center; gap: 12px; min-width: 0; position: relative; }
+
+.crown-icon {
+    position: absolute;
+    top: -12px;
+    left: -8px;
+    z-index: 5;
+    animation: goldPulse 3s ease-in-out infinite;
+}
+
+.crown-icon svg {
+    width: 22px;
+    height: 18px;
+    filter: drop-shadow(0 0 4px rgba(212, 167, 69, 0.5));
+}
+
+.ps4-logo-icon {
+width: 42px; height: 42px; background: var(--premium-gradient); border-radius: 12px;
+display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+overflow: hidden; box-shadow: var(--premium-shadow-gold);
+}
+.ps4-logo-icon img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; }
+.brand-text { min-width: 0; overflow: hidden; }
+.brand-title {
+font-size: 16px; font-weight: 800; background: var(--premium-gradient);
+-webkit-background-clip: text; -webkit-text-fill-color: transparent;
+white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+letter-spacing: 0.5px;
+}
+.brand-subtitle {
+font-size: 9px; color: var(--premium-gold); letter-spacing: 2px;
+text-transform: uppercase; font-weight: 600; white-space: nowrap;
+overflow: hidden; text-overflow: ellipsis; opacity: 0.7;
+}
+.header-controls { display: flex; gap: 8px; flex-shrink: 0; align-items: center; }
+.settings-btn {
+width: 44px; height: 44px; border-radius: 12px;
+background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+border: 1px solid var(--premium-border); color: var(--premium-gold); font-size: 18px;
+cursor: pointer; display: flex; align-items: center; justify-content: center;
+transition: all 0.2s ease;
+}
+.settings-btn:active { transform: scale(0.95); }
+.settings-btn:hover { border-color: var(--premium-gold); box-shadow: 0 0 15px rgba(212, 167, 69, 0.15); }
+
+.tabs-container {
+background: var(--premium-surface); padding: 10px 16px; display: flex; gap: 10px;
+border-bottom: 1px solid var(--premium-border); position: sticky;
+top: 60px; z-index: 95;
+}
+.tab-btn {
+flex: 1; padding: 12px; border-radius: 12px; background: #1a1a1a;
+color: var(--premium-text-dim); border: 1px solid transparent; font-size: 14px;
+font-weight: 700; cursor: pointer; display: flex; align-items: center;
+justify-content: center; gap: 8px; transition: all 0.2s ease;
+}
+.tab-btn.active {
+background: var(--premium-gradient); color: #0a0a0a; border-color: var(--premium-gold);
+box-shadow: var(--premium-shadow-gold);
+}
+.tab-content { display: none; animation: fadeIn 0.3s ease-out; }
+.tab-content.active { display: block; }
+.search-container { padding: 16px; background: var(--premium-surface); }
+.search-wrapper { position: relative; width: 100%; max-width: 600px; margin: 0 auto; }
+#search, #search-ps2 {
+width: 100%; padding: 14px 20px 14px 48px; border-radius: 16px;
+border: 1px solid var(--premium-border); background: #1a1a1a;
+color: var(--premium-text-bright); font-size: 15px; font-family: inherit;
+-webkit-user-select: text;
+-moz-user-select: text;
+-ms-user-select: text;
+user-select: text;
+}
+#search:focus, #search-ps2:focus {
+outline: none; border-color: var(--premium-gold);
+box-shadow: 0 0 0 3px rgba(212, 167, 69, 0.15);
+}
+.search-icon {
+position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+color: var(--premium-gold); font-size: 16px; pointer-events: none;
+}
+.filters-container {
+padding: 0 16px 16px; position: sticky; top: 120px; z-index: 90; background: var(--premium-surface);
+}
+.filters-grid {
+display: flex; gap: 8px; overflow-x: auto; padding: 8px 0; scrollbar-width: none;
+}
+.filters-grid::-webkit-scrollbar { display: none; }
+.filter-btn {
+padding: 10px 16px; border-radius: 12px; background: #1a1a1a;
+color: var(--premium-text-dim); border: 1px solid transparent; font-size: 12px;
+font-weight: 600; cursor: pointer; white-space: nowrap;
+display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+transition: all 0.2s;
+}
+.filter-btn:active { transform: scale(0.95); }
+.filter-btn.active {
+background: var(--premium-gradient); color: #0a0a0a; border-color: transparent;
+}
+.ptbr-subfilters {
+display: none; padding: 0 16px 16px; background: var(--premium-surface);
+border-top: 1px solid var(--premium-border);
+}
+.ptbr-subfilters.active { display: block; animation: slideDown 0.3s ease-out; }
+.subfilters-grid { display: flex; gap: 8px; overflow-x: auto; padding: 8px 0; }
+.subfilter-btn {
+padding: 10px 16px; border-radius: 12px; background: #1a1a1a;
+color: var(--premium-text-dim); border: 1px solid transparent; font-size: 12px;
+font-weight: 600; cursor: pointer; white-space: nowrap;
+display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+}
+.subfilter-btn:active { transform: scale(0.95); }
+.subfilter-btn.active { background: linear-gradient(135deg, #10b981, #34d399); color: #0a0a0a; }
+.subfilter-btn.dublado.active { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; }
+.subfilter-btn.legendado.active { background: linear-gradient(135deg, #b45309, #d97706); color: #fff; }
+@keyframes slideDown {
+from { opacity: 0; transform: translateY(-10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.games-grid {
+display: grid; grid-template-columns: repeat(2, 1fr);
+gap: 16px; padding: 16px; padding-bottom: 80px;
+max-width: 1200px; margin: 0 auto;
+-webkit-overflow-scrolling: touch;
+}
+.game-card {
+background: var(--premium-card); border-radius: 20px; overflow: hidden;
+box-shadow: var(--premium-shadow); border: 1px solid var(--premium-border);
+height: 100%; display: flex; flex-direction: column; transition: transform 0.2s;
+position: relative;
+}
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--premium-border-strong), transparent);
+    opacity: 0.5;
+    z-index: 1;
+}
+.game-card:active { transform: scale(0.98); }
+.game-cover-container {
+position: relative; width: 100%; height: 160px; overflow: hidden;
+background: linear-gradient(45deg, #1a1a1a, #0a0a0a);
+}
+.game-cover { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.game-badges {
+position: absolute; top: 8px; left: 8px;
+display: flex; flex-direction: column; gap: 4px; z-index: 2;
+}
+.region-badge {
+background: rgba(0,0,0,0.85); color: var(--premium-gold);
+padding: 4px 8px; border-radius: 8px; font-size: 10px; font-weight: 700;
+text-transform: uppercase; border: 1px solid var(--premium-border-strong);
+}
+.dublado-badge {
+background: rgba(37,99,235,0.9); color: #93c5fd;
+padding: 4px 8px; border-radius: 8px; font-size: 9px; font-weight: 700;
+text-transform: uppercase; border: 1px solid rgba(59,130,246,0.4);
+}
+.legendado-badge {
+background: rgba(180,83,9,0.9); color: #fcd34d;
+padding: 4px 8px; border-radius: 8px; font-size: 9px; font-weight: 700;
+text-transform: uppercase; border: 1px solid rgba(251,191,36,0.4);
+}
+.title-id-badge {
+background: rgba(0,0,0,0.85); color: var(--premium-gold);
+padding: 4px 8px; border-radius: 8px; font-size: 9px; font-weight: 700;
+font-family: monospace; border: 1px solid var(--premium-border-strong);
+max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.game-fav-btn {
+position: absolute; top: 8px; right: 8px; width: 30px; height: 30px;
+border-radius: 50%; background: rgba(0,0,0,0.7); border: 1.5px solid rgba(255,255,255,0.2);
+color: white; font-size: 12px; cursor: pointer; display: flex;
+align-items: center; justify-content: center; z-index: 2; transition: all 0.2s;
+}
+.game-fav-btn.active { background: #ec4899; color: white; border-color: #ec4899; }
+.game-info { padding: 12px; flex-grow: 1; display: flex; flex-direction: column; gap: 8px; }
+.game-title {
+font-size: 13px; font-weight: 700; line-height: 1.4; color: var(--premium-text-bright); margin: 0;
+display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+min-height: 36px;
+}
+.game-meta {
+display: flex; justify-content: space-between; align-items: center;
+font-size: 11px; color: var(--premium-text-dim);
+}
+.game-size { display: flex; align-items: center; gap: 4px; color: var(--premium-gold); font-weight: 600; }
+.install-btn {
+width: 100%; padding: 10px; border-radius: 12px; border: none;
+color: #0a0a0a; font-weight: 800; font-size: 12px; cursor: pointer;
+display: flex; align-items: center; justify-content: center;
+gap: 8px; transition: all 0.2s ease; font-family: inherit;
+letter-spacing: 0.5px;
+}
+.install-btn:active { transform: translateY(-2px); }
+.install-btn-ps4 { background: var(--premium-gradient); color: #0a0a0a; font-weight: 800; }
+.install-btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+.install-btn-blue { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; }
+.install-btn-gray { background: #475569; color: #fff; }
+.pagination {
+position: fixed; bottom: 0; left: 0; right: 0; background: var(--premium-surface);
+padding: 12px 16px; display: flex; justify-content: space-between;
+align-items: center; gap: 12px; border-top: 1px solid var(--premium-border); z-index: 80;
+}
+.page-btn {
+padding: 12px 20px; border-radius: 14px; background: #1a1a1a;
+border: 1px solid var(--premium-border); color: var(--premium-gold);
+font-weight: 700; font-size: 13px; cursor: pointer; display: flex;
+align-items: center; gap: 8px; flex: 1; justify-content: center;
+transition: all 0.2s;
+}
+.page-btn:active { transform: scale(0.98); background: #2a2a2a; }
+.page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.page-btn:not(:disabled):hover { border-color: var(--premium-gold); }
+.page-info { color: var(--premium-gold); font-weight: 800; font-size: 14px; text-align: center; flex: 1; padding: 0 5px; }
+.game-modal, .ps4-installer-modal, .settings-menu-modal, .install-progress-modal {
+display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+background: rgba(5,5,5,0.98); z-index: 1000; overflow-y: auto;
+-webkit-overflow-scrolling: touch;
+}
+.modal-close {
+position: fixed; top: 20px; right: 20px; width: 48px; height: 48px;
+border-radius: 50%; background: rgba(26,26,26,0.9); border: 2px solid var(--premium-gold);
+color: var(--premium-gold); font-size: 20px; cursor: pointer; display: flex;
+align-items: center; justify-content: center; z-index: 1001;
+transition: all 0.2s;
+}
+.modal-close:active { transform: scale(0.95); }
+.modal-close:hover { box-shadow: var(--premium-shadow-gold); }
+.modal-content-wrapper { position: relative; padding: 30px 20px; max-width: 500px; margin: 0 auto; }
+.loading-screen {
+position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--premium-black);
+display: none; flex-direction: column; justify-content: center; align-items: center;
+z-index: 9999; gap: 30px;
+}
+.loading-logo {
+width: 120px; height: 120px; display: flex; align-items: center;
+justify-content: center; border-radius: 20px; overflow: hidden;
+box-shadow: var(--premium-shadow-gold); animation: pulse 2s infinite;
+border: 2px solid var(--premium-border);
+}
+.loading-image { width: 100%; height: 100%; object-fit: contain; border-radius: 20px; }
+.loading-progress-container {
+width: 80%; max-width: 300px; background: #1a1a1a; border-radius: 30px;
+padding: 4px; margin-top: 20px; border: 1px solid var(--premium-border);
+}
+.loading-progress-bar {
+height: 10px; background: var(--premium-gradient); border-radius: 20px;
+width: 0%; transition: width 0.3s ease; position: relative; overflow: hidden;
+}
+.loading-progress-bar::after {
+content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+animation: shimmer 1.5s infinite;
+}
+.loading-percentage {
+margin-top: 8px; color: var(--premium-gold); font-size: 14px;
+font-weight: bold; text-align: center; font-family: monospace;
+}
+@keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+@keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.9; transform: scale(1.05); } }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.toast {
+position: fixed; bottom: 90px; left: 20px; right: 20px;
+transform: translateY(100px); background: var(--premium-gradient); color: #0a0a0a;
+padding: 14px 24px; border-radius: 40px; font-weight: 800; font-size: 14px;
+z-index: 3000; opacity: 0; transition: transform 0.3s, opacity 0.3s; text-align: center;
+letter-spacing: 0.5px;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+@media (min-width: 768px) { .games-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 20px; } .game-cover-container { height: 180px; } }
+@media (min-width: 1024px) { .games-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #1a1a1a; border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: var(--premium-gold); border-radius: 10px; }
+.ps4-form-group { margin-bottom: 15px; }
+.ps4-form-label { display: block; color: var(--premium-gold); font-size: 13px; margin-bottom: 6px; font-weight: 600; }
+.ps4-form-input {
+width: 100%; padding: 12px 15px; border-radius: 12px;
+border: 1px solid var(--premium-border); background: #1a1a1a;
+color: var(--premium-text-bright); font-size: 14px;
+-webkit-user-select: text;
+-moz-user-select: text;
+-ms-user-select: text;
+user-select: text;
+}
+.ps4-form-input:focus {
+    outline: none;
+    border-color: var(--premium-gold);
+    box-shadow: 0 0 0 3px rgba(212, 167, 69, 0.15);
+}
+.ps4-status {
+margin-top: 10px; padding: 10px; border-radius: 8px;
+background: #1a1a1a; border: 1px solid var(--premium-border);
+color: var(--premium-text-dim); font-size: 12px; text-align: center;
+}
+.ps4-status.success { background: rgba(16,185,129,0.1); border-color: #10b981; color: #10b981; }
+.ps4-status.error { background: rgba(239,68,68,0.1); border-color: #ef4444; color: #ef4444; }
+.ps4-save-btn {
+width: 100%; padding: 12px; border-radius: 12px; background: var(--premium-gradient);
+border: none; color: #0a0a0a; font-weight: 800; font-size: 14px; cursor: pointer;
+display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px;
+letter-spacing: 0.5px;
+}
+.ps4-save-btn:hover { box-shadow: var(--premium-shadow-gold); }
+.ps4-save-btn:active { transform: scale(0.98); }
+.ps4-connected-badge {
+position: absolute; top: 8px; right: 55px; background: var(--premium-green); color: #0a0a0a;
+font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+display: none; align-items: center; gap: 4px; animation: pulse 2s infinite;
+}
+.ps4-link-section { background: #1a1a1a; border-radius: 12px; padding: 15px; margin-top: 15px; border: 1px solid var(--premium-border); }
+.ps4-link-textarea {
+width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--premium-border);
+background: #0a0a0a; color: var(--premium-text-bright); font-size: 13px; resize: none; min-height: 80px; margin-bottom: 10px;
+-webkit-user-select: text;
+-moz-user-select: text;
+-ms-user-select: text;
+user-select: text;
+}
+.settings-menu-content {
+max-width: 400px; margin: 80px auto; background: #1a1a1a; border-radius: 20px;
+padding: 20px; border: 1px solid var(--premium-border);
+position: relative;
+}
+.settings-menu-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--premium-gradient);
+    border-radius: 20px 20px 0 0;
+}
+.settings-menu-title { color: var(--premium-gold); font-size: 18px; font-weight: 700; text-align: center; margin-bottom: 20px; border-bottom: 1px solid var(--premium-border); padding-bottom: 10px; }
+
+/* User Info in Settings */
+.settings-user-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0a0a0a;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border: 1px solid var(--premium-border);
+    gap: 8px;
+}
+.settings-user-name {
+    font-size: 13px;
+    color: var(--premium-text-bright);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+}
+.settings-user-email {
+    font-size: 10px;
+    color: var(--premium-text-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+}
+
+.settings-option {
+display: flex; align-items: center; gap: 15px; padding: 15px;
+background: #0a0a0a; border-radius: 12px; margin-bottom: 10px;
+cursor: pointer; transition: all 0.2s; border: 1px solid transparent;
+}
+.settings-option:active { background: #1a1a1a; border-color: var(--premium-gold); }
+.settings-option i { font-size: 20px; width: 30px; text-align: center; color: var(--premium-gold); }
+.settings-option-text { color: var(--premium-text-bright); font-weight: 600; font-size: 14px; }
+
+.logout-btn-settings {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: var(--premium-red);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.logout-btn-settings:hover {
+    background: rgba(239, 68, 68, 0.2);
+}
+.renew-btn-settings {
+    background: rgba(212, 167, 69, 0.1);
+    border: 1px solid rgba(212, 167, 69, 0.3);
+    color: var(--premium-gold);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.renew-btn-settings:hover {
+    background: rgba(212, 167, 69, 0.2);
+}
+
+.install-progress-content {
+max-width: 450px; margin: 60px auto; background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+border-radius: 24px; padding: 30px; border: 1px solid var(--premium-border); text-align: center;
+}
+.install-progress-cover {
+width: 150px; height: 200px; object-fit: cover; border-radius: 12px;
+margin: 0 auto 20px; border: 2px solid var(--premium-border); pointer-events: none;
+}
+.install-progress-title { color: var(--premium-text-bright); font-size: 18px; font-weight: 700; margin-bottom: 5px; line-height: 1.3; }
+.install-progress-status { color: var(--premium-text-dim); font-size: 13px; margin-bottom: 25px; min-height: 20px; }
+.install-progress-bar-container {
+width: 100%; height: 12px; background: #0a0a0a; border-radius: 6px;
+overflow: hidden; margin-bottom: 10px; border: 1px solid var(--premium-border);
+}
+.install-progress-bar-fill {
+height: 100%; background: var(--premium-gradient); width: 0%;
+transition: width 0.3s ease; border-radius: 6px;
+}
+.install-progress-percent { color: var(--premium-gold); font-size: 14px; font-weight: 700; font-family: monospace; margin-bottom: 20px; }
+.install-progress-queue {
+margin-top: 15px; text-align: left;
+}
+.install-progress-queue-title {
+color: var(--premium-gold); font-size: 12px; font-weight: 700; margin-bottom: 8px;
+text-transform: uppercase; display: flex; align-items: center; gap: 6px;
+}
+.install-progress-queue-item {
+background: #0a0a0a; border-radius: 8px; padding: 8px 12px; margin-bottom: 4px;
+display: flex; align-items: center; gap: 8px; border: 1px solid var(--premium-border);
+}
+.install-progress-queue-item.done { border-color: #10b981; background: rgba(16,185,129,0.1); }
+.install-progress-queue-item.active { border-color: var(--premium-gold); background: rgba(212, 167, 69, 0.05); }
+.install-progress-queue-item.pending { opacity: 0.5; }
+.queue-item-icon { font-size: 14px; width: 20px; text-align: center; color: var(--premium-gold); }
+.queue-item-text { font-size: 11px; color: var(--premium-text-bright); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.queue-item-text.done { color: #10b981; }
+.queue-item-text.active { color: var(--premium-gold); }
+.icon-success { color: #10b981; }
+.icon-error { color: #ef4444; }
+.icon-loading { color: var(--premium-gold); animation: spin 1s linear infinite; }
+.custom-confirm-overlay {
+display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+background: rgba(0,0,0,0.85); z-index: 10000; align-items: center;
+justify-content: center; padding: 20px;
+}
+.custom-confirm-overlay.active { display: flex; animation: fadeIn 0.3s ease-out; }
+.custom-confirm-box {
+background: linear-gradient(145deg, #1a1a1a, #0a0a0a); border-radius: 24px;
+border: 1px solid var(--premium-border-strong); max-width: 400px; width: 100%; overflow: hidden;
+position: relative;
+}
+.custom-confirm-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--premium-gradient);
+}
+.custom-confirm-header { background: var(--premium-gradient); padding: 20px; text-align: center; }
+.custom-confirm-title { color: #0a0a0a; font-size: 18px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+.custom-confirm-body { padding: 25px 20px; text-align: center; }
+.custom-confirm-message { color: var(--premium-text-bright); font-size: 15px; font-weight: 600; margin-bottom: 25px; line-height: 1.5; }
+.custom-confirm-buttons { display: flex; gap: 12px; }
+.custom-confirm-btn {
+flex: 1; padding: 14px 20px; border-radius: 14px; border: none;
+font-weight: 700; font-size: 14px; cursor: pointer; display: flex;
+align-items: center; justify-content: center; gap: 8px; font-family: inherit;
+}
+.custom-confirm-btn:active { transform: scale(0.97); }
+.custom-confirm-btn-cancel { background: #1a1a1a; color: var(--premium-text-dim); border: 1px solid var(--premium-border); }
+.custom-confirm-btn-confirm { background: var(--premium-gradient); color: #0a0a0a; }
+.custom-confirm-btn-danger { background: linear-gradient(135deg, #dc2626, #ef4444); color: white; }
+.ps4-tool-download-section {
+background: linear-gradient(135deg, #1a1a1a, #0a0a0a); border: 1px solid var(--premium-gold);
+border-radius: 16px; padding: 20px; margin-bottom: 20px; text-align: center;
+}
+.ps4-tool-title { color: var(--premium-gold); font-size: 16px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.ps4-tool-desc { color: var(--premium-text-dim); font-size: 12px; margin-bottom: 15px; line-height: 1.5; }
+.ps4-tool-btn { background: var(--premium-gradient); color: #0a0a0a; font-weight: 800; text-transform: uppercase; }
+.ps4-tool-btn:active { transform: scale(0.96); }
+.ps4-tool-steps { text-align: left; background: rgba(0,0,0,0.3); border-radius: 12px; padding: 12px; margin-top: 15px; }
+.ps4-tool-steps h4 { color: var(--premium-text-bright); font-size: 12px; margin-bottom: 8px; text-transform: uppercase; }
+.ps4-tool-steps ol { padding-left: 20px; color: var(--premium-text-dim); font-size: 11px; line-height: 1.6; }
+.ps4-tool-steps li { margin-bottom: 4px; }
+.ps4-tool-steps strong { color: var(--premium-gold); }
+.control-btn {
+width: 48px; height: 48px; border-radius: 14px; border: 1px solid var(--premium-border); color: var(--premium-gold);
+font-size: 18px; cursor: pointer; display: flex; align-items: center;
+justify-content: center; transition: all 0.2s ease; background: rgba(212, 167, 69, 0.05);
+}
+.control-btn:active { transform: scale(0.93); }
+.control-btn.active { background: #ec4899 !important; color: white !important; border-color: #ec4899 !important; }
+.send-select-row {
+display: flex; align-items: center; gap: 12px; background: #0a0a0a;
+border-radius: 12px; padding: 12px; margin-bottom: 8px;
+border: 1px solid var(--premium-border); transition: all 0.2s;
+}
+.send-select-row:hover { border-color: var(--premium-gold); }
+.send-select-row.selected { border-color: var(--premium-gold); background: rgba(212, 167, 69, 0.05); }
+.send-select-row input[type="checkbox"] {
+width: 20px; height: 20px; accent-color: var(--premium-gold); cursor: pointer; flex-shrink: 0;
+}
+.send-select-info { flex: 1; min-width: 0; }
+.send-select-label { color: var(--premium-text-bright); font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.send-select-detail { color: var(--premium-text-dim); font-size: 10px; margin-top: 2px; }
+.send-select-btn {
+flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px;
+border: none; cursor: pointer; display: flex; align-items: center;
+justify-content: center; font-size: 14px; transition: all 0.2s;
+}
+.send-select-btn:active { transform: scale(0.9); }
+.send-select-btn-ps4 { background: var(--premium-gradient); color: #0a0a0a; }
+.send-select-btn-all {
+width: 100%; padding: 14px; border-radius: 14px; border: none;
+color: #0a0a0a; font-weight: 800; font-size: 14px; cursor: pointer;
+display: flex; align-items: center; justify-content: center; gap: 8px;
+margin-top: 12px; transition: all 0.2s; font-family: inherit;
+}
+.send-select-btn-all:active { transform: scale(0.97); }
+.send-select-btn-all.has-selected { background: var(--premium-gradient); }
+.send-select-btn-all.no-selected { background: #2a2a2a; color: var(--premium-text-dim); cursor: not-allowed; }
+.updates-section { background: rgba(16,185,129,0.05); border-radius: 12px; padding: 15px; margin-top: 15px; border: 1px solid rgba(16,185,129,0.2); }
+.updates-title { color: #10b981; font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.update-item { background: #1a1a1a; border-radius: 8px; padding: 10px; margin-bottom: 8px; border: 1px solid var(--premium-border); }
+.update-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+.update-item-name { font-size: 11px; font-weight: 600; color: var(--premium-text-bright); }
+.update-item-version { font-size: 10px; color: var(--premium-gold); font-family: monospace; }
+.update-item-size { font-size: 9px; color: var(--premium-text-dim); margin-bottom: 8px; }
+
+#renovacaoOverlay .login-modal { 
+  max-width: 380px; 
+  border-radius: 20px;
+  max-height: 95vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#renovacaoOverlay .login-header { 
+  padding: 20px 15px; 
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+#renovacaoOverlay .login-logo img { 
+  width: 60px; 
+  height: 60px; 
+  margin-bottom: 10px; 
+}
+#renovacaoOverlay .login-logo h1 { 
+  font-size: 18px; 
+  margin-bottom: 2px; 
+}
+#renovacaoOverlay .login-logo p { 
+  font-size: 11px; 
+}
+#renovacaoOverlay .login-body { 
+  padding: 20px 15px; 
+}
+
+.renovacao-content { text-align: center; }
+.renovacao-icon { 
+  font-size: 36px; 
+  color: var(--premium-gold); 
+  margin-bottom: 12px;
+  animation: goldPulse 2s infinite;
+}
+.renovacao-title { 
+  color: var(--premium-text-bright); 
+  font-size: 17px; 
+  font-weight: 700; 
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.renovacao-desc { 
+  color: var(--premium-text-dim); 
+  font-size: 13px; 
+  line-height: 1.5; 
+  margin-bottom: 15px; 
+}
+
+.renovacao-price { 
+  background: linear-gradient(135deg, #1a1a1a, #0a0a0a); 
+  border-radius: 12px; 
+  padding: 14px 20px; 
+  margin: 15px 0; 
+  border: 1px solid var(--premium-gold); 
+  display: inline-block;
+  width: 100%;
+  max-width: 280px;
+}
+.renovacao-price-value { 
+  color: var(--premium-gold); 
+  font-size: 24px; 
+  font-weight: 800;
+  line-height: 1.2;
+}
+.renovacao-price-period { 
+  color: var(--premium-text-dim); 
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.renovacao-benefits { 
+  text-align: left; 
+  color: var(--premium-text-dim); 
+  font-size: 12px; 
+  line-height: 1.7; 
+  margin: 15px 10px; 
+  padding: 0; 
+}
+.renovacao-benefits li { 
+  margin-bottom: 5px; 
+  list-style: none; 
+  padding-left: 22px; 
+  position: relative; 
+}
+.renovacao-benefits li::before { 
+  content: "✓"; 
+  position: absolute; 
+  left: 0; 
+  color: #10b981; 
+  font-weight: bold; 
+  font-size: 14px;
+}
+
+.renovacao-btn { 
+  width: 100%; 
+  margin-top: 10px; 
+  padding: 14px; 
+  font-size: 15px;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.renovacao-btn-whatsapp { 
+  background: linear-gradient(135deg, #25D366, #128C7E); 
+  color: #fff;
+}
+.renovacao-btn:active {
+  transform: scale(0.98);
+}
+
+.renovacao-footer { 
+  color: #555; 
+  font-size: 11px; 
+  margin-top: 15px; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.renovacao-instructions { 
+  background: rgba(212, 167, 69, 0.05); 
+  border: 1px solid rgba(212, 167, 69, 0.2); 
+  border-radius: 10px; 
+  padding: 12px; 
+  margin: 15px 0; 
+  text-align: left; 
+}
+.renovacao-instructions h4 { 
+  color: var(--premium-gold); 
+  font-size: 12px; 
+  margin-bottom: 8px; 
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.renovacao-instructions ol { 
+  padding-left: 20px; 
+  color: var(--premium-text-dim); 
+  font-size: 11px; 
+  line-height: 1.7; 
+  margin: 0; 
+}
+.renovacao-instructions li { 
+  margin-bottom: 3px; 
+}
+.renovacao-instructions strong { 
+  color: var(--premium-gold); 
+}
+
+.renovacao-pix-box {
+  background: #0a0a0a; 
+  border-radius: 10px; 
+  padding: 12px; 
+  margin: 15px 0; 
+  border: 1px solid var(--premium-gold);
+  text-align: center;
+}
+.renovacao-pix-label {
+  color: var(--premium-text-dim); 
+  font-size: 11px; 
+  margin-bottom: 6px;
+  display: block;
+}
+.renovacao-pix-key {
+  color: var(--premium-gold); 
+  font-weight: 700; 
+  font-size: 14px; 
+  font-family: monospace;
+  word-break: break-all;
+  margin-bottom: 10px;
+  display: block;
+}
+.renovacao-pix-copy-btn {
+  width: 100%;
+  background: var(--premium-blue); 
+  padding: 10px; 
+  font-size: 14px;
+  border-radius: 10px;
+  border: none;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.renovacao-pix-copy-btn:active {
+  transform: scale(0.98);
+}
+
+#renovacaoOverlay .login-btn { 
+  padding: 14px; 
+  font-size: 15px;
+  min-height: 50px;
+}
+
+@media (max-width: 480px) {
+  .login-overlay { padding: 15px; }
+  .login-modal { 
+    border-radius: 16px; 
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .login-header { padding: 20px 15px; }
+  .login-logo img { width: 60px; height: 60px; }
+  .login-logo h1 { font-size: 18px; }
+  .login-body { padding: 20px 15px; }
+  
+  .login-input-group input { 
+    font-size: 16px !important; 
+    padding: 14px 16px 14px 45px;
+    min-height: 50px;
+  }
+  .login-btn { 
+    font-size: 16px; 
+    padding: 14px;
+    min-height: 50px;
+  }
+  
+  #renovacaoOverlay .login-modal {
+    max-width: 100%;
+    border-radius: 16px;
+    margin: 10px;
+  }
+  #renovacaoOverlay .login-header {
+    padding: 18px 12px;
+  }
+  #renovacaoOverlay .login-logo img {
+    width: 55px;
+    height: 55px;
+  }
+  #renovacaoOverlay .login-logo h1 {
+    font-size: 16px;
+  }
+  #renovacaoOverlay .login-body {
+    padding: 18px 12px;
+  }
+  
+  .renovacao-icon { font-size: 32px; }
+  .renovacao-title { font-size: 16px; }
+  .renovacao-desc { font-size: 12px; }
+  
+  .renovacao-price {
+    padding: 12px 16px;
+    margin: 12px 0;
+  }
+  .renovacao-price-value { font-size: 22px; }
+  
+  .renovacao-benefits {
+    font-size: 11px;
+    margin: 12px 5px;
+  }
+  .renovacao-benefits li {
+    padding-left: 20px;
+    margin-bottom: 4px;
+  }
+  
+  .renovacao-instructions {
+    padding: 10px;
+    margin: 12px 0;
+  }
+  .renovacao-instructions h4 {
+    font-size: 11px;
+  }
+  .renovacao-instructions ol {
+    font-size: 10px;
+  }
+  
+  .renovacao-pix-box {
+    padding: 10px;
+    margin: 12px 0;
+  }
+  .renovacao-pix-key {
+    font-size: 13px;
+  }
+  .renovacao-pix-copy-btn {
+    padding: 12px;
+    font-size: 14px;
+    min-height: 48px;
+  }
+  
+  .renovacao-btn {
+    padding: 14px;
+    font-size: 14px;
+    min-height: 50px;
+  }
+  
+  .renovacao-footer {
+    font-size: 10px;
+    margin-top: 12px;
+  }
+  
+  header { padding: 10px 12px; }
+  .ps4-logo-icon { width: 38px; height: 38px; }
+  .brand-title { font-size: 14px; }
+  .brand-subtitle { font-size: 8px; display: none; }
+  .settings-btn { width: 40px; height: 40px; font-size: 16px; }
+  
+  .tabs-container { padding: 8px 12px; }
+  .tab-btn { padding: 10px; font-size: 13px; }
+  
+  .search-container { padding: 12px; }
+  #search, #search-ps2 { 
+    padding: 12px 16px 12px 44px; 
+    font-size: 15px;
+    min-height: 46px;
+  }
+  .filters-container { padding: 0 12px 12px; }
+  .filter-btn { 
+    padding: 8px 12px; 
+    font-size: 11px;
+    min-height: 38px;
+  }
+  
+  .games-grid { 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 12px; 
+    padding: 12px; 
+  }
+  .game-cover-container { height: 140px; }
+  .game-title { font-size: 12px; min-height: 32px; }
+  .game-meta { font-size: 10px; }
+  .install-btn { 
+    padding: 9px; 
+    font-size: 11px;
+    min-height: 40px;
+  }
+  
+  .pagination { 
+    padding: 10px 12px; 
+  }
+  .page-btn { 
+    padding: 10px 16px; 
+    font-size: 12px;
+    min-height: 42px;
+  }
+  .page-info { font-size: 13px; }
+  
+  .game-modal .modal-close,
+  .ps4-installer-modal .modal-close,
+  .settings-menu-modal .modal-close {
+    top: 12px;
+    right: 12px;
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+  }
+  .modal-content-wrapper { 
+    padding: 20px 15px; 
+    max-width: 100%;
+  }
+  
+  .toast {
+    bottom: 70px;
+    left: 12px;
+    right: 12px;
+    padding: 12px 18px;
+    font-size: 13px;
+    border-radius: 36px;
+  }
+  
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+  
+  button, .install-btn, .login-btn, .filter-btn {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  .settings-user-info {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .settings-user-name {
+    font-size: 12px;
+    max-width: 110px;
+  }
+  .settings-user-email {
+    font-size: 9px;
+    max-width: 110px;
+  }
+  .logout-btn-settings, .renew-btn-settings {
+    padding: 5px 10px;
+    font-size: 10px;
+  }
+  .days-left {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .games-grid { grid-template-columns: 1fr; }
+  .game-cover-container { height: 180px; }
+  .renovacao-price-value { font-size: 20px; }
+  .renovacao-title { font-size: 15px; }
+  .settings-user-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .settings-user-buttons {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+body {
+  overscroll-behavior-y: auto;
+}
+</style>
+</head>
+<body>
+
+<div class="login-overlay" id="loginOverlay">
+<div class="login-modal">
+<div class="login-header">
+<div class="login-logo">
+<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0aiLMQGLGlPMyrySay47XKxabdPxQD4rXT1KxAimxPTrjHFPvrhOYa5kXdpsuCUJG54X5QC_9oCsdkV0EvZOLg4AmQhZFksL7CuVP478EOytrTWwLiHxvzmunmm_tyiFVjXkWR7prFYg8EF5T-W3wT2kj9KT-GOPgvCbtDQ7RIrDbAT0UCSDZo2d0WT4/s500/a9b3cf6c-87e7-4904-a27f-3e98d3a06127%20(1)_015952.png" alt="Logo">
+<h1>MT PS4 STORE</h1>
+<p>Faça login para acessar a loja</p>
+</div>
+</div>
+<div class="login-body">
+<div id="loginMessage" class="login-message"></div>
+<div id="loginForm">
+<div class="login-input-group">
+<i class="fas fa-envelope"></i>
+<input type="email" id="loginEmail" placeholder="Seu email" autocomplete="off">
+</div>
+<div class="login-input-group">
+<i class="fas fa-lock"></i>
+<input type="password" id="loginSenha" placeholder="Sua senha">
+</div>
+<button class="login-btn" id="btnLogin" onclick="fazerLogin()">
+<i class="fas fa-crown"></i> ENTRAR
+</button>
+<div class="login-toggle">
+Não tem conta? <a onclick="mostrarRegistro()">Criar conta</a>
+</div>
+</div>
+<div id="registroForm" style="display: none;">
+<div class="login-input-group">
+<i class="fas fa-user"></i>
+<input type="text" id="regNome" placeholder="Seu nome">
+</div>
+<div class="login-input-group">
+<i class="fas fa-envelope"></i>
+<input type="email" id="regEmail" placeholder="Seu email">
+</div>
+<div class="login-input-group">
+<i class="fas fa-lock"></i>
+<input type="password" id="regSenha" placeholder="Sua senha (mínimo 6 caracteres)">
+</div>
+<button class="login-btn" onclick="fazerRegistro()">
+<i class="fas fa-user-plus"></i> CRIAR CONTA
+</button>
+<div class="login-toggle">
+Já tem conta? <a onclick="mostrarLogin()">Fazer login</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="login-overlay" id="renovacaoOverlay" style="display: none; z-index: 10001;">
+  <div class="login-modal">
+    <div class="login-header">
+      <div class="login-logo">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0aiLMQGLGlPMyrySay47XKxabdPxQD4rXT1KxAimxPTrjHFPvrhOYa5kXdpsuCUJG54X5QC_9oCsdkV0EvZOLg4AmQhZFksL7CuVP478EOytrTWwLiHxvzmunmm_tyiFVjXkWR7prFYg8EF5T-W3wT2kj9KT-GOPgvCbtDQ7RIrDbAT0UCSDZo2d0WT4/s500/a9b3cf6c-87e7-4904-a27f-3e98d3a06127%20(1)_015952.png" alt="Logo">
+        <h1>⏰ Conta Expirada</h1>
+        <p>Renove por R$10</p>
+      </div>
+    </div>
+    <div class="login-body">
+      <div class="renovacao-content">
+        <div class="renovacao-icon"><i class="fas fa-hourglass-end"></i></div>
+        <h3 class="renovacao-title">Seu acesso expirou!</h3>
+        <p class="renovacao-desc">Renove para continuar usando a loja.</p>
+        
+        <div class="renovacao-price">
+          <div class="renovacao-price-value">R$ 10,00</div>
+          <div class="renovacao-price-period">• 30 dias de acesso •</div>
+        </div>
+        
+        <ul class="renovacao-benefits">
+          <li>Acesso a todos os jogos PS4/PS2</li>
+          <li>Envio direto para o console</li>
+          <li>Atualizações automáticas</li>
+          <li>Favoritos preservados</li>
+        </ul>
+        
+        <div class="renovacao-instructions">
+          <h4><i class="fas fa-list-ol"></i> Como renovar:</h4>
+          <ol>
+            <li>Envie <strong>R$10 via PIX</strong></li>
+            <li>Envie o comprovante no WhatsApp</li>
+            <li>Aguarde confirmação</li>
+            <li>Pronto! 🎉</li>
+          </ol>
+        </div>
+        
+        <div class="renovacao-pix-box">
+          <span class="renovacao-pix-label">🔑 Chave PIX (CNPJ):</span>
+          <span class="renovacao-pix-key" id="pixKey">10471410438</span>
+          <button class="renovacao-pix-copy-btn" onclick="copiarChavePix()">
+            <i class="fas fa-copy"></i> Copiar Chave
+          </button>
+        </div>
+        
+        <button class="login-btn renovacao-btn renovacao-btn-whatsapp" onclick="abrirWhatsAppRenovacao()">
+          <i class="fab fa-whatsapp"></i> Enviar Comprovante
+        </button>
+        
+        <p class="renovacao-footer">
+          <i class="fas fa-shield-alt"></i> Suporte 24h via WhatsApp
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="custom-confirm-overlay" id="customConfirmOverlay">
+<div class="custom-confirm-box">
+<div class="custom-confirm-header">
+<div class="custom-confirm-title"><i class="fas fa-crown"></i> MT PS4 STORE</div>
+</div>
+<div class="custom-confirm-body">
+<p class="custom-confirm-message" id="customConfirmMessage">Mensagem aqui</p>
+<div class="custom-confirm-buttons">
+<button class="custom-confirm-btn custom-confirm-btn-cancel" id="customConfirmCancel"><i class="fas fa-times"></i> Cancelar</button>
+<button class="custom-confirm-btn custom-confirm-btn-confirm" id="customConfirmOk"><i class="fas fa-check"></i> Confirmar</button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="loading-screen" id="loadingScreen">
+<div class="loading-logo">
+<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0aiLMQGLGlPMyrySay47XKxabdPxQD4rXT1KxAimxPTrjHFPvrhOYa5kXdpsuCUJG54X5QC_9oCsdkV0EvZOLg4AmQhZFksL7CuVP478EOytrTWwLiHxvzmunmm_tyiFVjXkWR7prFYg8EF5T-W3wT2kj9KT-GOPgvCbtDQ7RIrDbAT0UCSDZo2d0WT4/s500/a9b3cf6c-87e7-4904-a27f-3e98d3a06127%20(1)_015952.png" alt="MT PS4 STORE" class="loading-image">
+</div>
+<div class="loading-progress-container">
+<div class="loading-progress-bar" id="loadingProgressBar"></div>
+</div>
+<div class="loading-percentage" id="loadingPercentage">0%</div>
+</div>
+
+<header>
+<div class="ps4-brand">
+<div class="crown-icon">
+<svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 38H60V42C60 44.2091 58.2091 46 56 46H8C5.79086 46 4 44.2091 4 42V38Z" fill="url(#goldGrad)" stroke="url(#goldGrad2)" stroke-width="1.5"/>
+<path d="M8 38L12 10L24 24L32 6L40 24L52 10L56 38H8Z" fill="url(#goldGrad)" stroke="url(#goldGrad2)" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="12" cy="10" r="3" fill="#fff" opacity="0.8"/>
+<circle cx="32" cy="6" r="3.5" fill="#fff" opacity="0.9"/>
+<circle cx="52" cy="10" r="3" fill="#fff" opacity="0.8"/>
+<defs>
+<linearGradient id="goldGrad" x1="0" y1="0" x2="64" y2="48">
+<stop offset="0%" stop-color="#f0d78c"/>
+<stop offset="50%" stop-color="#d4a745"/>
+<stop offset="100%" stop-color="#b8860b"/>
+</linearGradient>
+<linearGradient id="goldGrad2" x1="0" y1="0" x2="64" y2="0">
+<stop offset="0%" stop-color="#f0d78c"/>
+<stop offset="50%" stop-color="#d4a745"/>
+<stop offset="100%" stop-color="#b8860b"/>
+</linearGradient>
+</defs>
+</svg>
+</div>
+<div class="ps4-logo-icon">
+<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0aiLMQGLGlPMyrySay47XKxabdPxQD4rXT1KxAimxPTrjHFPvrhOYa5kXdpsuCUJG54X5QC_9oCsdkV0EvZOLg4AmQhZFksL7CuVP478EOytrTWwLiHxvzmunmm_tyiFVjXkWR7prFYg8EF5T-W3wT2kj9KT-GOPgvCbtDQ7RIrDbAT0UCSDZo2d0WT4/s500/a9b3cf6c-87e7-4904-a27f-3e98d3a06127%20(1)_015952.png" alt="Logo">
+</div>
+<div class="brand-text">
+<div class="brand-title">MT PS4 STORE</div>
+<div class="brand-subtitle">Mtgames380_Oficial</div>
+</div>
+</div>
+<div class="header-controls">
+<button class="settings-btn" onclick="abrirMenuConfiguracoes()"><i class="fas fa-cog"></i></button>
+</div>
+</header>
+
+<div class="tabs-container">
+<button class="tab-btn active" onclick="mudarAba('ps4')"><i class="fab fa-playstation"></i> PS4</button>
+<button class="tab-btn" onclick="mudarAba('ps2')"><i class="fas fa-gamepad"></i> PS2</button>
+</div>
+
+<div id="tab-ps4" class="tab-content active">
+<div class="search-container">
+<div class="search-wrapper">
+<div class="search-icon"><i class="fas fa-search"></i></div>
+<input type="text" id="search" placeholder="Digite o nome do jogo PS4 aqui" autocomplete="off">
+</div>
+</div>
+<div class="filters-container">
+<div class="filters-grid">
+<button class="filter-btn active" onclick="mudarFiltro('todos', this)"><i class="fas fa-gamepad"></i> Todos</button>
+<button class="filter-btn" onclick="mudarFiltro('fav', this)"><i class="fas fa-heart"></i> Favoritos</button>
+<button class="filter-btn" onclick="mudarFiltro('USA', this)"><i class="fas fa-flag-usa"></i> USA</button>
+<button class="filter-btn" onclick="mudarFiltro('EUR', this)"><i class="fas fa-flag-eu"></i> EUR</button>
+<button class="filter-btn" onclick="mudarFiltro('PTBR', this)"><i class="fas fa-flag"></i> PTBR</button>
+</div>
+</div>
+<div class="ptbr-subfilters" id="ptbrSubfilters">
+<div class="subfilters-grid">
+<button class="subfilter-btn active" id="subAllPTBR" onclick="mudarSubFiltro('todosPTBR', this)"><i class="fas fa-list"></i> Todos PTBR</button>
+<button class="subfilter-btn dublado" onclick="mudarSubFiltro('dublados', this)"><i class="fas fa-microphone-alt"></i> Dublados</button>
+<button class="subfilter-btn legendado" onclick="mudarSubFiltro('legendados', this)"><i class="fas fa-closed-captioning"></i> Legendados</button>
+</div>
+</div>
+<div class="games-grid" id="gamesGrid"></div>
+<div class="pagination" id="pagination" style="display: none;">
+<button class="page-btn" onclick="mudarPagina(-1)" id="prevBtn"><i class="fas fa-chevron-left"></i> Anterior</button>
+<div class="page-info" id="pageInfo">Página 1 de 1</div>
+<button class="page-btn" onclick="mudarPagina(1)" id="nextBtn">Próxima <i class="fas fa-chevron-right"></i></button>
+</div>
+</div>
+
+<div id="tab-ps2" class="tab-content">
+<div class="search-container">
+<div class="search-wrapper">
+<div class="search-icon"><i class="fas fa-search"></i></div>
+<input type="text" id="search-ps2" placeholder="Digite o nome do jogo PS2 aqui" autocomplete="off">
+</div>
+</div>
+<div class="filters-container">
+<div class="filters-grid">
+<button class="filter-btn active" onclick="mudarFiltroPS2('todos', this)"><i class="fas fa-gamepad"></i> Todos</button>
+<button class="filter-btn" onclick="mudarFiltroPS2('fav', this)"><i class="fas fa-heart"></i> Favoritos</button>
+<button class="filter-btn" onclick="mudarFiltroPS2('USA', this)"><i class="fas fa-flag-usa"></i> USA</button>
+<button class="filter-btn" onclick="mudarFiltroPS2('EUR', this)"><i class="fas fa-flag-eu"></i> EUR</button>
+<button class="filter-btn" onclick="mudarFiltroPS2('PTBR', this)"><i class="fas fa-flag"></i> PTBR</button>
+</div>
+</div>
+<div class="games-grid" id="gamesGrid-ps2"></div>
+<div class="pagination" id="pagination-ps2" style="display: none;">
+<button class="page-btn" onclick="mudarPaginaPS2(-1)" id="prevBtn-ps2"><i class="fas fa-chevron-left"></i> Anterior</button>
+<div class="page-info" id="pageInfo-ps2">Página 1 de 1</div>
+<button class="page-btn" onclick="mudarPaginaPS2(1)" id="nextBtn-ps2">Próxima <i class="fas fa-chevron-right"></i></button>
+</div>
+</div>
+
+<div class="game-modal" id="gameModal">
+<button class="modal-close" onclick="fecharModal()"><i class="fas fa-times"></i></button>
+<div class="modal-content-wrapper" id="modalContent"></div>
+</div>
+
+<div class="settings-menu-modal" id="settingsMenuModal">
+<button class="modal-close" onclick="fecharMenuConfiguracoes()"><i class="fas fa-times"></i></button>
+  
+  
+<div class="settings-menu-content">
+    <div class="settings-menu-title"><i class="fas fa-cog"></i> CONFIGURAÇÕES</div>
+    
+    <!-- User info section - only visible when logged in -->
+    <div id="settingsUserInfo" class="settings-user-info" style="display:none;">
+        <div>
+            <div class="settings-user-name" id="settingsUserName"><i class="fas fa-user"></i> -</div>
+            <div class="settings-user-email" id="settingsUserEmail"></div>
+            <div class="days-left" id="settingsDaysLeft" style="margin-top:6px;">
+                <i class="fas fa-calendar-alt"></i> <span id="settingsDaysText">-</span>
+            </div>
+        </div>
+        <div class="settings-user-buttons">
+            <button class="renew-btn-settings" id="settingsRenewBtn" onclick="abrirModalRenovacao(usuarioAtual)" style="display:none;"><i class="fas fa-redo"></i> Renovar</button>
+            <button class="logout-btn-settings" onclick="fazerLogout()"><i class="fas fa-sign-out-alt"></i> Sair</button>
+        </div>
+    </div>
+
+    <div class="settings-option" onclick="abrirHistorico(); fecharMenuConfiguracoes();"><i class="fas fa-history"></i><span class="settings-option-text">Histórico de Envios</span></div>
+    <div class="settings-option" onclick="abrirInstaladorPS4(); fecharMenuConfiguracoes();"><i class="fab fa-playstation"></i><span class="settings-option-text">Instalador PS4 (Configurar IP)</span></div>
+    <div class="settings-option" onclick="abrirInfo(); fecharMenuConfiguracoes();"><i class="fas fa-info-circle"></i><span class="settings-option-text">Sobre a Loja</span></div>
+  
+  
+</div>
+</div>
+
+<div class="install-progress-modal" id="installProgressModal">
+    <div class="install-progress-content">
+        <div id="progressIconContainer"><i class="fas fa-spinner icon-loading" style="font-size: 48px;"></i></div>
+        <img src="" alt="Capa" id="progressCover" class="install-progress-cover">
+        <h3 class="install-progress-title" id="progressTitle">Nome do Jogo</h3>
+        <p class="install-progress-status" id="progressStatus">Iniciando...</p>
+        <div class="install-progress-bar-container">
+            <div class="install-progress-bar-fill" id="progressBarFill"></div>
+        </div>
+        <div class="install-progress-percent" id="progressPercent">0%</div>
+        <div class="install-progress-queue" id="progressQueue" style="display:none;"></div>
+        <button class="install-btn install-btn-ps4" id="progressCloseBtn" onclick="fecharProgresso()" style="display:none; margin-top: 15px;">
+            <i class="fas fa-check"></i> CONCLUÍDO
+        </button>
+    </div>
+</div>
+
+<div class="ps4-installer-modal" id="ps4InstallerModal">
+<button class="modal-close" onclick="fecharInstaladorPS4()"><i class="fas fa-times"></i></button>
+<div class="modal-content-wrapper">
+<h2 style="color: var(--premium-gold); margin-bottom: 20px; text-align: center; font-size: 18px;"><i class="fab fa-playstation"></i> MT RPI</h2>
+<div class="ps4-tool-download-section">
+    <div class="ps4-tool-title"><i class="fas fa-download"></i> BAIXE O APLICATIVO NO PS4</div>
+    <p class="ps4-tool-desc">Para enviar jogos diretamente do seu navegador para o console, você precisa instalar este aplicativo no seu PS4.</p>
+    <a href="https://archive.org/download/mt-rpi/MT%20RPI.pkg" class="install-btn ps4-tool-btn" target="_blank" rel="noopener noreferrer"><i class="fas fa-cloud-download-alt"></i> BAIXAR PKG AGORA</a>
+    <div class="ps4-tool-steps">
+        <h4><i class="fas fa-list-ol"></i> Como usar:</h4>
+        <ol>
+            <li>Baixe o PKG acima no seu PS4 e instale.</li>
+            <li><strong>Abra o aplicativo</strong> no seu PS4.</li>
+            <li>Deixe o aplicativo aberto.</li>
+            <li>Aqui no site, configure o <strong>IP do seu PS4</strong> abaixo.</li>
+            <li>Clique em "Enviar para PS4" nos jogos!</li>
+        </ol>
+    </div>
+</div>
+<div style="background: #1a1a1a; border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid var(--premium-border);">
+<p style="color: var(--premium-text-dim); font-size: 13px; margin-bottom: 15px;"><strong style="color: var(--premium-gold);">Pré-requisitos:</strong><br>1. PS4 com Jailbreak (GoldHEN 2.2.4b+)<br>2. App "MT RPI" instalado e aberto<br>3. PS4 e dispositivo na mesma rede</p>
+<div class="ps4-form-group">
+<label class="ps4-form-label">IP do PS4</label>
+<input type="text" class="ps4-form-input" id="ps4Ip" placeholder="192.168.1.6" value="">
+</div>
+<div id="ps4Status" class="ps4-status" style="display: none;"></div>
+<button class="ps4-save-btn" onclick="testarConexaoPS4()"><i class="fas fa-plug"></i> TESTAR CONEXÃO</button>
+<button class="ps4-save-btn" onclick="salvarConfigPS4()" style="margin-top: 8px;"><i class="fas fa-save"></i> SALVAR CONFIGURAÇÃO</button>
+</div>
+
+<div style="background: #1a1a1a; border-radius: 12px; padding: 15px; border: 1px solid var(--premium-border); margin-top: 15px;">
+<h3 style="color: var(--premium-gold); font-size: 14px; margin-bottom: 10px;"><i class="fas fa-info-circle"></i> Status Atual</h3>
+<div style="color: var(--premium-text-dim); font-size: 12px;">
+<div style="display: flex; justify-content: space-between;"><span>IP Configurado:</span><span id="currentIp" style="color: var(--premium-gold);">Não configurado</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="ps4-installer-modal" id="infoModal">
+<button class="modal-close" onclick="fecharInfo()"><i class="fas fa-times"></i></button>
+<div class="modal-content-wrapper">
+<h2 style="color: var(--premium-gold); margin-bottom: 20px; text-align: center; font-size: 18px;"><i class="fas fa-info-circle"></i> Sobre a Loja</h2>
+<div style="background: #1a1a1a; border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid var(--premium-border);">
+<p style="color: var(--premium-text-dim); line-height: 1.5; font-size: 13px;"><strong style="color: var(--premium-gold);">MT PS4 STORE</strong><br><br><strong>Desenvolvido por:</strong> Mtgames380_Oficial<br><br><strong style="color: var(--premium-gold);">Recursos:</strong><br>• Catálogo completo de jogos PS4 e PS2<br>• Envio direto para PS4 via Remote Package Installer<br>• Sistema de favoritos<br>• Busca precisa por nome do jogo<br>• PTBR: Dublados e Legendados organizados<br>• Envio individual ou em sequência (Base → Update)</p>
+</div>
+<button class="install-btn install-btn-ps4" onclick="fecharInfo()"><i class="fas fa-check"></i> ENTENDI</button>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function restaurarScroll() {
+    try {
+        document.body.style.overflow = '';
+        document.documentElement.style.overflowY = '';
+        if (document.body.style.overflow === 'hidden') {
+            document.body.style.removeProperty('overflow');
+        }
+    } catch(e) { console.warn('Erro ao restaurar scroll:', e); }
+}
+
+var SUPABASE_URL = 'https://fvbnrtnxvuqmjflpjtxl.supabase.co';
+var SUPABASE_ANON_KEY = 'sb_publishable_MdLBeIQi0D9cXOLY-TqGWw_3DhMBprN';
+
+var supabaseClient = null;
+try {
+    if (typeof supabase !== 'undefined' && typeof supabase.createClient === 'function') {
+        supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    } else {
+        console.error('Supabase não encontrado.');
+    }
+} catch (err) {
+    console.error('Erro ao inicializar Supabase:', err);
+}
+
+var usuarioAtual = null;
+var loginOcupado = false;
+var registroOcupado = false;
+var customConfirmCallback = null;
+var usuarioRenovacao = null;
+var intervaloVerificacaoStatus = null;
+
+function calcularDiasRestantes(dataExpiracao) {
+    if (!dataExpiracao) return 0;
+    var hoje = new Date();
+    var exp = new Date(dataExpiracao);
+    var diffTime = exp - hoje;
+    var diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays;
+}
+
+function formatarDiasRestantes(dias) {
+    if (dias <= 0) return 'Expirado';
+    if (dias === 1) return 'Último dia!';
+    if (dias <= 3) return dias + ' dias ⚠️';
+    if (dias <= 7) return dias + ' dias';
+    return dias + ' dias';
+}
+
+function obterClasseDias(dias) {
+    if (dias <= 0) return 'critical';
+    if (dias <= 3) return 'critical';
+    if (dias <= 7) return 'warning';
+    return '';
+}
+
+function gerarFingerprintDispositivo() {
+    var ua = navigator.userAgent || '';
+    var platform = navigator.platform || '';
+    var lang = (navigator.language || navigator.userLanguage || '').split('-')[0];
+    var screenRes = Math.min(screen.width, screen.height) + 'x' + Math.max(screen.width, screen.height);
+    var cores = navigator.hardwareConcurrency || 4;
+    var timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    var raw = ua + '|' + platform + '|' + lang + '|' + screenRes + '|' + timezone + '|' + cores;
+    var hash = 0;
+    for (var i = 0; i < raw.length; i++) {
+        var char = raw.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+    }
+    return 'dev_' + Math.abs(hash).toString(36);
+}
+
+async function hashSenha(senha) {
+    var encoder = new TextEncoder();
+    var data = encoder.encode(senha);
+    var hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    var hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+}
+
+function escapeHtml(text) {
+    if (!text) return '';
+    var div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+function showToast(msg) {
+    var toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(function() { toast.classList.remove('show'); }, 4000);
+}
+
+function mostrarToastLogin(msg, tipo) {
+    var msgDiv = document.getElementById('loginMessage');
+    if (msgDiv) {
+        var className = tipo === 'error' ? 'error-message' : (tipo === 'pending' ? 'pending-message' : 'success-message');
+        msgDiv.innerHTML = '<div class="' + className + '">' + msg + '</div>';
+    }
+}
+
+function mostrarRegistro() {
+    document.getElementById('loginForm').style.display = 'none';
+    document.getElementById('registroForm').style.display = 'block';
+    document.getElementById('loginMessage').innerHTML = '';
+}
+
+function mostrarLogin() {
+    document.getElementById('registroForm').style.display = 'none';
+    document.getElementById('loginForm').style.display = 'block';
+    document.getElementById('loginMessage').innerHTML = '';
+}
+
+async function fazerRegistro() {
+    if (registroOcupado) return;
+    if (!supabaseClient) { mostrarToastLogin('❌ Erro: Sistema não inicializado.', 'error'); return; }
+    var nome = document.getElementById('regNome').value.trim();
+    var email = document.getElementById('regEmail').value.trim().toLowerCase();
+    var senha = document.getElementById('regSenha').value;
+    if (!nome || !email || !senha) { mostrarToastLogin('⚠️ Preencha todos os campos', 'error'); return; }
+    var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) { mostrarToastLogin('⚠️ Email inválido', 'error'); return; }
+    if (senha.length < 6) { mostrarToastLogin('⚠️ Mínimo 6 caracteres', 'error'); return; }
+    registroOcupado = true;
+    var btnRegistro = document.querySelector('#registroForm .login-btn');
+    if (btnRegistro) btnRegistro.disabled = true;
+    mostrarToastLogin('<i class="fas fa-spinner fa-spin"></i> Criando conta...', 'success');
+    try {
+        var senhaHash = await hashSenha(senha);
+        var fingerprint = gerarFingerprintDispositivo();
+        var dataExpiracao = new Date();
+        dataExpiracao.setDate(dataExpiracao.getDate() + 30);
+        var result = await supabaseClient
+            .from('usuarios')
+            .insert([{ email: email, senha_hash: senhaHash, nome: nome, data_criacao: new Date().toISOString(), data_expiracao: dataExpiracao.toISOString(), status_conta: 'pendente', ativo: true, last_device_fingerprint: fingerprint }])
+            .select();
+        if (result.error) {
+            console.error('[❌ REGISTRO] Erro:', result.error);
+            if (result.error.code === '23505') { mostrarToastLogin('❌ Email já registrado', 'error'); }
+            else { mostrarToastLogin('❌ Erro: ' + escapeHtml(result.error.message), 'error'); }
+            registroOcupado = false; if (btnRegistro) btnRegistro.disabled = false; return;
+        }
+        mostrarToastLogin('✅ Conta criada com sucesso!', 'success');
+        setTimeout(function() { 
+            mostrarToastLogin('⏳ Aguarde a liberação do seu usuário', 'pending');
+            document.getElementById('regNome').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regSenha').value = '';
+            mostrarLogin();
+        }, 1500);
+    } catch (erro) {
+        console.error('[❌ REGISTRO] Exceção:', erro);
+        mostrarToastLogin('❌ Erro: ' + escapeHtml(erro.message), 'error');
+    }
+    registroOcupado = false; if (btnRegistro) btnRegistro.disabled = false;
+}
+
+// ===== FUNÇÃO DE LOGIN CORRIGIDA =====
+async function fazerLogin() {
+    if (loginOcupado) return;
+    if (!supabaseClient) { mostrarToastLogin('❌ Sistema não inicializado.', 'error'); return; }
+    
+    var email = document.getElementById('loginEmail').value.trim().toLowerCase();
+    var senha = document.getElementById('loginSenha').value;
+    
+    if (!email || !senha) { mostrarToastLogin('⚠️ Preencha email e senha', 'error'); return; }
+    
+    loginOcupado = true;
+    var btnLogin = document.getElementById('btnLogin');
+    if (btnLogin) btnLogin.disabled = true;
+    mostrarToastLogin('<i class="fas fa-spinner fa-spin"></i> Verificando...', 'success');
+    
+    try {
+        var senhaHash = await hashSenha(senha);
+        
+        var { data: user, error: errLogin } = await supabaseClient
+            .from('usuarios')
+            .select('*')
+            .eq('email', email)
+            .eq('senha_hash', senhaHash)
+            .eq('ativo', true)
+            .maybeSingle();
+        
+        if (errLogin || !user) {
+            mostrarToastLogin('❌ Email ou senha incorretos', 'error');
+            loginOcupado = false; if (btnLogin) btnLogin.disabled = false; return;
+        }
+        
+        if (user.status_conta === 'pendente') {
+            mostrarToastLogin('⏳ Sua conta está aguardando liberação. Aguarde aprovação do administrador.', 'pending');
+            loginOcupado = false; if (btnLogin) btnLogin.disabled = false; return;
+        }
+        
+        if (user.status_conta === 'bloqueada') {
+            mostrarToastLogin('🚫 Sua conta foi bloqueada. Entre em contato com o suporte.', 'error');
+            loginOcupado = false; if (btnLogin) btnLogin.disabled = false; return;
+        }
+        
+        var agora = new Date();
+        var expiracao = new Date(user.data_expiracao);
+        
+        if (expiracao < agora) {
+            await supabaseClient.from('usuarios').update({ status_conta: 'expirada' }).eq('id', user.id);
+            mostrarToastLogin('⏰ Sua conta expirou. Renove por R$10 para continuar!', 'error');
+            setTimeout(() => abrirModalRenovacao(user), 1500);
+            loginOcupado = false; if (btnLogin) btnLogin.disabled = false; return;
+        }
+        
+        if (user.status_conta === 'expirada') {
+            mostrarToastLogin('⏰ Sua conta expirou. Renove por R$10 para continuar!', 'error');
+            setTimeout(() => abrirModalRenovacao(user), 1500);
+            loginOcupado = false; if (btnLogin) btnLogin.disabled = false; return;
+        }
+        
+        var fingerprintAtual = gerarFingerprintDispositivo();
+        var fingerprintBanco = user.last_device_fingerprint;
+        
+        if (fingerprintBanco && fingerprintBanco !== fingerprintAtual) {
+            console.warn('[🔐 LOGIN] Dispositivo diferente detectado');
+            mostrarToastLogin('🔒 Esta conta está vinculada a outro dispositivo.', 'error');
+            loginOcupado = false; if (btnLogin) btnLogin.disabled = false; return;
+        }
+        
+        await supabaseClient.from('usuarios').update({ 
+            last_device_fingerprint: fingerprintAtual, 
+            ultimo_acesso: new Date().toISOString() 
+        }).eq('id', user.id);
+        
+        usuarioAtual = { 
+            id: user.id, 
+            email: user.email, 
+            nome: user.nome, 
+            device_fingerprint: fingerprintAtual, 
+            data_expiracao: user.data_expiracao 
+        };
+        
+        localStorage.setItem('usuario_logado', JSON.stringify(usuarioAtual));
+        mostrarToastLogin('✅ Entrando...', 'success');
+        setTimeout(() => fecharLoginEAbrirApp(), 800);
+        
+    } catch (e) {
+        console.error('[🔐 LOGIN] Exceção:', e);
+        mostrarToastLogin('❌ Erro: ' + e.message, 'error');
+    }
+    
+    loginOcupado = false; 
+    if (btnLogin) btnLogin.disabled = false;
+}
+
+// ===== FUNÇÃO DE VERIFICAÇÃO DE STATUS EM TEMPO REAL =====
+async function verificarStatusUsuario() {
+    if (!usuarioAtual || !usuarioAtual.id) return true;
+    
+    try {
+        const { data, error } = await supabaseClient
+            .rpc('verificar_status_usuario', { p_usuario_id: usuarioAtual.id });
+        
+        if (error) throw error;
+        
+        if (data && data.length > 0) {
+            const status = data[0];
+            
+            if (!status.esta_ativo) {
+                console.log('Usuário bloqueado/expirado!', status.mensagem);
+                mostrarToastLogin('⚠️ ' + status.mensagem + '. Você será desconectado!', 'error');
+                
+                setTimeout(() => {
+                    fazerLogoutForcado(status.mensagem);
+                }, 2000);
+                
+                return false;
+            }
+        }
+        return true;
+    } catch (e) {
+        console.error('Erro ao verificar status:', e);
+        return true;
+    }
+}
+
+function iniciarVerificacaoStatus() {
+    if (intervaloVerificacaoStatus) clearInterval(intervaloVerificacaoStatus);
+    intervaloVerificacaoStatus = setInterval(async () => {
+        await verificarStatusUsuario();
+    }, 30000);
+}
+
+function pararVerificacaoStatus() {
+    if (intervaloVerificacaoStatus) {
+        clearInterval(intervaloVerificacaoStatus);
+        intervaloVerificacaoStatus = null;
+    }
+}
+
+// ===== FUNÇÃO DE LOGOUT FORÇADO =====
+function fazerLogoutForcado(mensagem) {
+    mensagem = mensagem || '🔒 Sessão encerrada pelo administrador.';
+    localStorage.removeItem('usuario_logado');
+    usuarioAtual = null;
+    pararVerificacaoStatus();
+    
+    var settingsUI = document.getElementById('settingsUserInfo');
+    if (settingsUI) settingsUI.style.display = 'none';
+    
+    var loginOverlay = document.getElementById('loginOverlay');
+    if (loginOverlay) {
+        loginOverlay.style.display = 'flex';
+        document.getElementById('loginEmail').value = '';
+        document.getElementById('loginSenha').value = '';
+        document.getElementById('loginMessage').innerHTML = '';
+    }
+    showToast(mensagem);
+    setTimeout(function() { location.reload(); }, 3000);
+}
+
+async function validarDispositivoVinculado() {
+    if (!usuarioAtual || !usuarioAtual.device_fingerprint) return false;
+    if (!supabaseClient) return false;
+    try {
+        var { data, error } = await supabaseClient.from('usuarios').select('last_device_fingerprint, data_expiracao').eq('id', usuarioAtual.id).maybeSingle();
+        if (error || !data) return false;
+        var fingerprintBanco = data.last_device_fingerprint;
+        var fingerprintLocal = usuarioAtual.device_fingerprint;
+        var expiracao = new Date(data.data_expiracao);
+        var agora = new Date();
+        if (expiracao < agora) {
+            fazerLogoutForcado('⏰ Sua conta expirou. Renove para continuar!');
+            return false;
+        }
+        if (!fingerprintBanco || fingerprintBanco === fingerprintLocal) return true;
+        console.warn('[🔒] Dispositivo diferente');
+        return false;
+    } catch (e) { console.error('[🔒] Exceção:', e); return false; }
+}
+
+async function desvincularDispositivo() {
+    if (!usuarioAtual) { showToast('⚠️ Você precisa estar logado'); return; }
+    customConfirmFn('Deseja desvincular este dispositivo? Você precisará fazer login novamente.', function(confirmado) {
+        if (confirmado && supabaseClient) {
+            supabaseClient.from('usuarios').update({ last_device_fingerprint: null }).eq('id', usuarioAtual.id)
+                .then(function(result) {
+                    if (result.error) { console.error('[🔓] Erro:', result.error); showToast('❌ Erro ao desvincular'); }
+                    else {
+                        localStorage.removeItem('usuario_logado'); usuarioAtual = null;
+                        var settingsUI = document.getElementById('settingsUserInfo');
+                        if (settingsUI) settingsUI.style.display = 'none';
+                        document.getElementById('loginOverlay').style.display = 'flex';
+                        showToast('🔓 Dispositivo desvinculado! Faça login novamente.');
+                    }
+                });
+        }
+    }, 'danger');
+}
+
+function verificarSessao() {
+    var sessao = localStorage.getItem('usuario_logado');
+    if (sessao) {
+        try {
+            var dados = JSON.parse(sessao);
+            if (dados.device_fingerprint && supabaseClient) {
+                validarDispositivoVinculado().then(function(valido) {
+                    if (valido) { usuarioAtual = dados; fecharLoginEAbrirApp(); }
+                    else { localStorage.removeItem('usuario_logado'); document.getElementById('loginOverlay').style.display = 'flex'; showToast('🔒 Dispositivo não autorizado.'); }
+                });
+                return true;
+            }
+            usuarioAtual = dados; fecharLoginEAbrirApp(); return true;
+        } catch (e) { localStorage.removeItem('usuario_logado'); }
+    }
+    return false;
+}
+
+function atualizarInfoUsuarioNoMenu() {
+    var settingsUI = document.getElementById('settingsUserInfo');
+    if (!settingsUI) return;
+    
+    if (usuarioAtual) {
+        settingsUI.style.display = 'flex';
+        
+        document.getElementById('settingsUserName').innerHTML = '<i class="fas fa-user"></i> ' + escapeHtml(usuarioAtual.nome || usuarioAtual.email);
+        document.getElementById('settingsUserEmail').textContent = usuarioAtual.email;
+        
+        var diasRestantes = calcularDiasRestantes(usuarioAtual.data_expiracao);
+        var diasTexto = formatarDiasRestantes(diasRestantes);
+        var classeDias = obterClasseDias(diasRestantes);
+        
+        var daysEl = document.getElementById('settingsDaysLeft');
+        daysEl.className = 'days-left ' + classeDias;
+        document.getElementById('settingsDaysText').textContent = diasTexto;
+        
+        // Show renew button if expiring soon
+        var renewBtn = document.getElementById('settingsRenewBtn');
+        if (diasRestantes <= 7) {
+            renewBtn.style.display = 'flex';
+        } else {
+            renewBtn.style.display = 'none';
+        }
+    } else {
+        settingsUI.style.display = 'none';
+    }
+}
+
+function fecharLoginEAbrirApp() {
+    var loginOverlay = document.getElementById('loginOverlay');
+    if (loginOverlay) loginOverlay.style.display = 'none';
+    
+    // Update settings menu with user info
+    atualizarInfoUsuarioNoMenu();
+    
+    iniciarVerificacaoStatus();
+    iniciarLoja();
+}
+
+function fazerLogout() {
+    customConfirmFn('Deseja realmente sair?', function(confirmado) {
+        if (confirmado) {
+            localStorage.removeItem('usuario_logado'); usuarioAtual = null;
+            var settingsUI = document.getElementById('settingsUserInfo');
+            if (settingsUI) settingsUI.style.display = 'none';
+            var loginOverlay = document.getElementById('loginOverlay'); if (loginOverlay) loginOverlay.style.display = 'flex';
+            document.getElementById('loginEmail').value = ''; document.getElementById('loginSenha').value = ''; document.getElementById('loginMessage').innerHTML = '';
+            fecharMenuConfiguracoes();
+            showToast('👋 Você saiu');
+        }
+    }, 'confirm');
+}
+
+function abrirModalRenovacao(usuario) {
+    usuarioRenovacao = usuario;
+    fecharMenuConfiguracoes();
+    document.getElementById('renovacaoOverlay').style.display = 'flex';
+}
+
+function fecharModalRenovacao() {
+    document.getElementById('renovacaoOverlay').style.display = 'none';
+    restaurarScroll();
+    usuarioRenovacao = null;
+}
+
+function copiarChavePix() {
+    var chave = document.getElementById('pixKey').textContent;
+    navigator.clipboard.writeText(chave).then(function() {
+        showToast('📋 Chave PIX copiada!');
+        var btn = event.currentTarget;
+        var originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Copiado!';
+        btn.style.background = '#10b981';
+        setTimeout(function() { btn.innerHTML = originalText; btn.style.background = ''; }, 2000);
+    }).catch(function() {
+        var input = document.createElement('input'); input.value = chave; document.body.appendChild(input); input.select(); document.execCommand('copy'); document.body.removeChild(input);
+        showToast('📋 Chave PIX copiada!');
+    });
+}
+
+function abrirWhatsAppRenovacao() {
+    if (!usuarioRenovacao) return;
+    var mensagem = 'Olá! 👋\n\nGostaria de renovar minha conta na MT PS4 STORE.\n\n📧 Email: ' + usuarioRenovacao.email + '\n👤 Nome: ' + usuarioRenovacao.nome + '\n💰 Valor: R$10,00\n\nJá realizei o pagamento via PIX e estou enviando o comprovante em anexo. 📎\n\nAguardo confirmação! 🎮';
+    var whatsappUrl = 'https://wa.me/5583988387164' + '?text=' + encodeURIComponent(mensagem);
+    window.open(whatsappUrl, '_blank');
+    showToast('📱 WhatsApp aberto! Envie o comprovante.');
+}
+
+var customConfirmOverlayEl = document.getElementById('customConfirmOverlay');
+var customConfirmMessageEl = document.getElementById('customConfirmMessage');
+var customConfirmOkEl = document.getElementById('customConfirmOk');
+var customConfirmCancelEl = document.getElementById('customConfirmCancel');
+
+function customConfirmFn(mensagem, callback, tipo) {
+    tipo = tipo || 'confirm';
+    customConfirmMessageEl.textContent = mensagem;
+    customConfirmCallback = callback;
+    customConfirmOkEl.className = 'custom-confirm-btn custom-confirm-btn-confirm';
+    customConfirmOkEl.innerHTML = '<i class="fas fa-check"></i> Confirmar';
+    if (tipo === 'danger') { customConfirmOkEl.className = 'custom-confirm-btn custom-confirm-btn-danger'; customConfirmOkEl.innerHTML = '<i class="fas fa-unlink"></i> Desvincular'; }
+    customConfirmOverlayEl.classList.add('active');
+}
+customConfirmOkEl.addEventListener('click', function() { customConfirmOverlayEl.classList.remove('active'); if (customConfirmCallback) customConfirmCallback(true); customConfirmCallback = null; });
+customConfirmCancelEl.addEventListener('click', function() { customConfirmOverlayEl.classList.remove('active'); if (customConfirmCallback) customConfirmCallback(false); customConfirmCallback = null; });
+customConfirmOverlayEl.addEventListener('click', function(e) { if (e.target === customConfirmOverlayEl) { customConfirmOverlayEl.classList.remove('active'); if (customConfirmCallback) customConfirmCallback(false); customConfirmCallback = null; } });
+
+(function() {
+    document.addEventListener('contextmenu', function(e) { e.preventDefault(); e.stopPropagation(); return false; }, true);
+    document.addEventListener('copy', function(e) { e.preventDefault(); e.stopPropagation(); return false; }, true);
+    document.addEventListener('cut', function(e) { e.preventDefault(); e.stopPropagation(); return false; }, true);
+    document.addEventListener('selectstart', function(e) { var tag = e.target.tagName; if (tag !== 'INPUT' && tag !== 'TEXTAREA') { e.preventDefault(); return false; } }, true);
+    document.addEventListener('keydown', function(e) { var ctrl = e.ctrlKey || e.metaKey; if (ctrl && (e.key==='c'||e.key==='C'||e.key==='x'||e.key==='X')) { var tag = e.target.tagName; if (tag !== 'INPUT' && tag !== 'TEXTAREA') { e.preventDefault(); return false; } } if (e.key==='F12') { e.preventDefault(); return false; } }, true);
+})();
+
+function safeGetItem(key, fb) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; } catch(e) { return fb; } }
+function safeSetItem(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {} }
+
+var loadingScreen = document.getElementById('loadingScreen'); loadingScreen.style.display = 'flex';
+function updateProgress(percent) { var pb = document.getElementById('loadingProgressBar'); var pc = document.getElementById('loadingPercentage'); if (pb) pb.style.width = percent+'%'; if (pc) pc.textContent = Math.floor(percent)+'%'; }
+updateProgress(0);
+
+var JSON_GERAL = 'https://raw.githubusercontent.com/Mtgames38oficial/game-e-update/refs/heads/main/GAMES%20MAS%20UPDATE.json';
+var todosJogos = [], jogosFiltrados = [], filtroAtual = 'todos', subFiltroAtual = 'todosPTBR', currentPage = 1, jogosPorPagina = 20;
+var favoritos = safeGetItem('ps4_favorites', []), historicoEnvios = safeGetItem('ps4_send_history', []), jogoAtual = null;
+var ps4Config = safeGetItem('ps4_config', { ip: '', port: '12801' }), pendingPkgUrl = null, pendingNomeJogo = null, pendingCapaJogo = null;
+var todosJogosPS2 = [], jogosFiltradosPS2 = [], filtroAtualPS2 = 'todos', currentPagePS2 = 1, favoritosPS2 = safeGetItem('ps2_favorites', []), ps2Carregado = false, ps2Carregando = false;
+
+var ABREVIACOES = { 'gta':'grand theft auto','cod':'call of duty','nfs':'need for speed','gow':'god of war','tlou':'the last of us','uc':'uncharted','gt':'gran turismo','rdr':'red dead redemption','rdr2':'red dead redemption 2','ac':'assassins creed','fc':'far cry','bf':'battlefield','re':'resident evil','mk':'mortal kombat','sf':'street fighter','dbz':'dragon ball','sw':'star wars','fifa':'fifa','pes':'efootball' };
+
+function converterParaHttp(url) { if (!url) return url; return url.replace(/^https:\/\//i, 'http://'); }
+function formatarTamanho(bytes) { if (!bytes || bytes===0) return '? GB'; return (bytes/1073741824).toFixed(1) + ' GB'; }
+function registrarEnvio(url, nome) { historicoEnvios.unshift({nome: nome, data: new Date().toLocaleString(), url: url, tipo: 'envio'}); if (historicoEnvios.length > 50) historicoEnvios = historicoEnvios.slice(0,50); safeSetItem('ps4_send_history', historicoEnvios); }
+
+function verificarCorrespondencia(jogo, termoBusca) {
+    if (!termoBusca) return true;
+    var n = (jogo.nome||'').toLowerCase(), t = termoBusca.toLowerCase().trim();
+    var nl = n.replace(/[™®©:\[\]]/g,'').trim(), n2 = nl.replace(/\b(dublado|legendado|pt-br|dub\.leg)\b/gi,'').trim();
+    if (n.indexOf(t)!==-1 || nl.indexOf(t)!==-1 || n2.indexOf(t)!==-1) return true;
+    if (ABREVIACOES[t]) { var exp=ABREVIACOES[t]; if (n.indexOf(exp)!==-1||nl.indexOf(exp)!==-1||n2.indexOf(exp)!==-1) return true; }
+    var palavras = t.split(' '); if (palavras.length>1) { var encontrados=0; for (var i=0;i<palavras.length;i++) { var p=palavras[i]; if (p.length<2) continue; if (n.indexOf(p)!==-1||nl.indexOf(p)!==-1||n2.indexOf(p)!==-1) { encontrados++; continue; } if (ABREVIACOES[p]) { var e2=ABREVIACOES[p]; if (n.indexOf(e2)!==-1||nl.indexOf(e2)!==-1||n2.indexOf(e2)!==-1) encontrados++; } } if (encontrados >= Math.ceil(palavras.length*0.7)) return true; }
+    return false;
+}
+
+async function carregarJogos() {
+    try {
+        updateProgress(10); var res = await fetch(JSON_GERAL + '?t=' + Date.now());
+        if (!res.ok) throw new Error('Falha ao carregar JSON principal');
+        var data = await res.json(); updateProgress(40);
+        if (!data || !data.DATA || typeof data.DATA !== 'object') throw new Error('Formato JSON inválido.');
+        var lista = [], entries = Object.entries(data.DATA);
+        for (var i=0;i<entries.length;i++) {
+            var nome = entries[i][0], d = entries[i][1], base = d.base || {}, upd = d.update || null, tid = d.title_id || 'N/A';
+            var nl = nome.toLowerCase(), isP = nl.indexOf('pt-br')!==-1 || nl.indexOf('ptbr')!==-1 || nl.indexOf('brazilian')!==-1;
+            var isD = isP && nl.indexOf('dublado')!==-1, isL = isP && nl.indexOf('legendado')!==-1;
+            var jogoObj = { nome: nome, capa: base.cover_url || '', regiao: isP ? 'BRA' : 'ALL', tamanho: formatarTamanho(base.size || 0), title_id: tid, versao: base.version || '1.00', fw_min: base.min_fw || '?', isPTBR: isP, tipoPTBR: isD ? 'dublado' : (isL ? 'legendado' : ''), isDublado: isD, isLegendado: isL, url: base.url || '', tipo: 'game', updates: [] };
+            if (upd && upd.url) { jogoObj.updates.push({ nome: nome + ' - Update v' + (upd.version||'?'), capa: base.cover_url || '', regiao: 'ALL', tamanho: formatarTamanho(upd.size || 0), title_id: tid, versao: upd.version || '?', fw_min: upd.min_fw || '?', isPTBR: isP, tipoPTBR: '', isDublado: false, isLegendado: false, url: upd.url, tipo: 'update', tamanhoBytes: upd.size || 0 }); }
+            lista.push(jogoObj);
+        }
+        todosJogos = lista; updateProgress(90); todosJogos.sort(function(a,b){ return a.nome.localeCompare(b.nome); });
+        jogosFiltrados = todosJogos.slice(); renderizarJogos(); safeSetItem('jogos_cache', todosJogos); updateProgress(100);
+        setTimeout(function(){ loadingScreen.style.display = 'none'; showToast('🎮 ' + todosJogos.length + ' jogos PS4 carregados!'); }, 500);
+    } catch(e) { console.error('Erro:', e); mostrarErro('Erro ao carregar catálogo: ' + e.message); }
+}
+
+async function carregarJogosPS2() {
+    if (ps2Carregado || ps2Carregando) return; ps2Carregando = true;
+    var JSON_PS2 = 'https://raw.githubusercontent.com/Mtgames38oficial/Jogos-ps2-pkg/refs/heads/main/jogos%20ps2%20pkg%20ps4.json';
+    try {
+        var c = document.getElementById('gamesGrid-ps2'); c.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;"><i class="fas fa-spinner" style="font-size:48px;color:#d4a745;animation:spin 1s linear infinite;margin-bottom:16px;display:block;"></i><h3 style="color:#fff;margin-bottom:10px;">Carregando jogos PS2...</h3><p style="color:#8a8278;">Aguarde.</p></div>';
+        var res = await fetch(JSON_PS2 + '?t=' + Date.now()); if (!res.ok) throw new Error('Falha ao carregar JSON PS2');
+        var data = await res.json(), lista = [];
+        if (Array.isArray(data)) lista = data; else if (data && typeof data === 'object') { if (data.DATA && typeof data.DATA === 'object') lista = Object.values(data.DATA); else if (data.games && Array.isArray(data.games)) lista = data.games; else if (data.items && Array.isArray(data.items)) lista = data.items; else lista = Object.values(data); }
+        todosJogosPS2 = lista.map(function(j, idx) { var url = ''; var campos = ['url','link','download','download_url','file_url','pkg_url','href','file','path']; for (var k=0;k<campos.length;k++) { if (j[campos[k]] && typeof j[campos[k]]==='string' && j[campos[k]].indexOf('http')===0) { url=j[campos[k]]; break; } } if (!url && (j.name||j.nome)) { var nf = (j.name||j.nome).replace(/[^a-zA-Z0-9._-]/g,''); url = 'https://archive.org/download/games_20260131/' + encodeURIComponent(nf) + '.pkg'; } var ns = j.name || j.nome || j.title || ('Jogo PS2 '+(idx+1)); return { nome: ns, capa: j.cover_url||j.capa||j.cover||j.image||j.thumb||'', regiao: j.region||j.regiao||'ALL', tamanho: formatarTamanho(j.size||j.tamanho||0), title_id: j.title_id||j.id||j.titulo_id||('PS2-'+idx), versao: j.version||'1.00', fw_min: j.min_fw||'?', isPTBR: (j.region==='BRA'||j.regiao==='BRA'||(ns.toLowerCase().indexOf('pt-br')!==-1)), tipoPTBR: '', isDublado: false, isLegendado: false, url: url, tipo: 'ps2' }; }).filter(function(j){ return j.url && j.url.indexOf('http')===0; });
+        todosJogosPS2.sort(function(a,b){ return a.nome.localeCompare(b.nome); }); jogosFiltradosPS2 = todosJogosPS2.slice(); renderizarJogosPS2(); safeSetItem('jogos_ps2_cache', todosJogosPS2); ps2Carregado = true; showToast('🎮 ' + todosJogosPS2.length + ' jogos PS2 carregados!');
+    } catch(e) { console.error('Erro PS2:', e); var c2 = document.getElementById('gamesGrid-ps2'); c2.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px 20px;"><i class="fas fa-exclamation-triangle" style="font-size:48px;color:#ef4444;margin-bottom:20px;"></i><h3 style="color:#fff;margin-bottom:10px;">Erro ao carregar PS2</h3><p style="color:#8a8278;margin-bottom:20px;">'+e.message+'</p><button class="install-btn install-btn-ps4" onclick="carregarJogosPS2()" style="max-width:200px;margin:0 auto;"><i class="fas fa-redo"></i> TENTAR NOVAMENTE</button></div>'; } finally { ps2Carregando = false; }
+}
+
+function renderizarJogos() {
+    var inicio = (currentPage-1)*jogosPorPagina, fim = inicio+jogosPorPagina, pg = jogosFiltrados.slice(inicio, fim), c = document.getElementById('gamesGrid');
+    if (pg.length===0 && todosJogos.length>0) { c.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px 20px;"><i class="fas fa-search" style="font-size:48px;color:#8a8278;margin-bottom:20px;"></i><h3 style="color:#fff;margin-bottom:10px;">Nenhum jogo encontrado</h3><p style="color:#8a8278;">Tente buscar por outro termo.</p></div>'; document.getElementById('pagination').style.display='none'; return; }
+    if (pg.length===0) { c.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px 20px;"><i class="fas fa-gamepad" style="font-size:48px;color:#8a8278;margin-bottom:20px;"></i><h3 style="color:#fff;margin-bottom:10px;">Carregando catálogo...</h3></div>'; document.getElementById('pagination').style.display='none'; return; }
+    var html=''; for (var i=0;i<pg.length;i++) { var j=pg[i], fk=j.nome+'|'+j.title_id, isF=favoritos.indexOf(fk)!==-1, bc='region-badge', bi='globe', bt=j.regiao; if (j.isDublado) { bc='dublado-badge'; bi='microphone-alt'; bt='DUBLADO'; } else if (j.isLegendado) { bc='legendado-badge'; bi='closed-captioning'; bt='LEGENDADO'; } var uc = j.updates && j.updates.length>0 ? j.updates.length : 0; html+='<div class="game-card"><div class="game-cover-container"><img class="game-cover" src="'+j.capa+'" alt="'+j.nome+'" loading="lazy" onerror="this.onerror=null;this.src=\'https://via.placeholder.com/300x400/1a1a1a/d4a745?text=PS4\'"><div class="game-badges"><div class="'+bc+'"><i class="fas fa-'+bi+'"></i> '+bt+'</div>'; if (j.title_id && j.title_id!=='N/A') html+='<div class="title-id-badge"><i class="fas fa-id-card"></i> '+j.title_id+'</div>'; if (uc>0) html+='<div style="background:rgba(16,185,129,0.85);color:white;padding:4px 8px;border-radius:8px;font-size:9px;font-weight:700;display:flex;align-items:center;gap:4px;border:1px solid rgba(16,185,129,0.5);"><i class="fas fa-sync-alt"></i> UPD v'+j.updates[0].versao+'</div>'; html+='</div><button class="game-fav-btn '+(isF?'active':'')+'" onclick="toggleFavorito(\''+esc(j.nome)+'\',\''+esc(j.title_id)+'\',this)"><i class="fas fa-heart"></i></button></div><div class="game-info"><h3 class="game-title">'+j.nome+'</h3><div class="game-meta"><div class="game-size"><i class="fas fa-hdd"></i> '+j.tamanho+'</div><div style="color:#8a8278;">v'+j.versao+'</div></div><button class="install-btn install-btn-ps4" onclick="abrirModalJogo(\''+esc(j.nome)+'\',\''+esc(j.title_id)+'\')"><i class="fas fa-crown"></i> DOWNLOAD</button></div></div>'; }
+    c.innerHTML=html; var tp=Math.ceil(jogosFiltrados.length/jogosPorPagina); document.getElementById('pageInfo').textContent='Página '+currentPage+' de '+tp; if (tp>1) { document.getElementById('pagination').style.display='flex'; document.getElementById('prevBtn').disabled=currentPage===1; document.getElementById('nextBtn').disabled=currentPage===tp; } else { document.getElementById('pagination').style.display='none'; }
+}
+
+function renderizarJogosPS2() {
+    var inicio=(currentPagePS2-1)*jogosPorPagina, fim=inicio+jogosPorPagina, pg=jogosFiltradosPS2.slice(inicio,fim), c=document.getElementById('gamesGrid-ps2');
+    if (pg.length===0 && todosJogosPS2.length>0) { c.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px 20px;"><i class="fas fa-search" style="font-size:48px;color:#8a8278;margin-bottom:20px;"></i><h3 style="color:#fff;margin-bottom:10px;">Nenhum jogo encontrado</h3></div>'; document.getElementById('pagination-ps2').style.display='none'; return; }
+    if (pg.length===0 && !ps2Carregando) { c.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px 20px;"><i class="fas fa-gamepad" style="font-size:48px;color:#8a8278;margin-bottom:20px;"></i><h3 style="color:#fff;margin-bottom:10px;">Nenhum jogo PS2</h3></div>'; document.getElementById('pagination-ps2').style.display='none'; return; }
+    var html=''; for (var i=0;i<pg.length;i++) { var j=pg[i], fk=j.nome+'|'+j.title_id, isF=favoritosPS2.indexOf(fk)!==-1, bc='region-badge', bi='globe', bt=j.regiao; if (j.isPTBR) { bc='dublado-badge'; bi='flag'; bt='PTBR'; } html+='<div class="game-card"><div class="game-cover-container"><img class="game-cover" src="'+j.capa+'" alt="'+j.nome+'" loading="lazy" onerror="this.onerror=null;this.src=\'https://via.placeholder.com/300x400/1a1a1a/d4a745?text=PS2\'"><div class="game-badges"><div class="'+bc+'"><i class="fas fa-'+bi+'"></i> '+bt+'</div>'; if (j.title_id) html+='<div class="title-id-badge"><i class="fas fa-id-card"></i> '+j.title_id+'</div>'; html+='</div><button class="game-fav-btn '+(isF?'active':'')+'" onclick="toggleFavoritoPS2(\''+esc(j.nome)+'\',\''+esc(j.title_id)+'\',this)"><i class="fas fa-heart"></i></button></div><div class="game-info"><h3 class="game-title">'+j.nome+'</h3><div class="game-meta"><div class="game-size"><i class="fas fa-hdd"></i> '+j.tamanho+'</div><div style="color:#8a8278;">PS2 CLASSIC</div></div><button class="install-btn install-btn-ps4" onclick="abrirModalJogoPS2(\''+esc(j.nome)+'\',\''+esc(j.title_id)+'\')"><i class="fas fa-crown"></i> ENVIAR</button></div></div>'; }
+    c.innerHTML=html; var tp=Math.ceil(jogosFiltradosPS2.length/jogosPorPagina); document.getElementById('pageInfo-ps2').textContent='Página '+currentPagePS2+' de '+tp; if (tp>1) { document.getElementById('pagination-ps2').style.display='flex'; document.getElementById('prevBtn-ps2').disabled=currentPagePS2===1; document.getElementById('nextBtn-ps2').disabled=currentPagePS2===tp; } else { document.getElementById('pagination-ps2').style.display='none'; }
+}
+
+function esc(s) { if (!s) return ''; return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'\\"'); }
+
+function filtrarJogos() { var tb=document.getElementById('search').value.toLowerCase().trim(); jogosFiltrados=todosJogos.filter(function(jogo) { var pf=false; switch(filtroAtual) { case 'todos': pf=true; break; case 'fav': { var fk=jogo.nome+'|'+jogo.title_id; pf=favoritos.indexOf(fk)!==-1; break; } case 'USA': pf=jogo.regiao==='USA'||jogo.regiao==='US'; break; case 'EUR': pf=jogo.regiao==='EUR'||jogo.regiao==='EU'; break; case 'PTBR': pf=jogo.isPTBR===true; if (pf && subFiltroAtual==='dublados') pf=jogo.isDublado===true; else if (pf && subFiltroAtual==='legendados') pf=jogo.isLegendado===true; break; default: pf=true; } if (pf && tb) pf=verificarCorrespondencia(jogo, tb); return pf; }); currentPage=1; renderizarJogos(); }
+function mudarFiltro(nf, el) { var btns=document.querySelectorAll('#tab-ps4 .filter-btn'); for (var i=0;i<btns.length;i++) btns[i].classList.remove('active'); el.classList.add('active'); filtroAtual=nf; var ps=document.getElementById('ptbrSubfilters'); if (nf==='PTBR') { ps.classList.add('active'); var sb=document.querySelectorAll('.subfilter-btn'); for (var j=0;j<sb.length;j++) sb[j].classList.remove('active'); document.getElementById('subAllPTBR').classList.add('active'); subFiltroAtual='todosPTBR'; } else { ps.classList.remove('active'); } filtrarJogos(); }
+function mudarSubFiltro(nsf, el) { var btns=document.querySelectorAll('.subfilter-btn'); for (var i=0;i<btns.length;i++) btns[i].classList.remove('active'); el.classList.add('active'); subFiltroAtual=nsf; filtrarJogos(); }
+function mudarPagina(dir) { var tp=Math.ceil(jogosFiltrados.length/jogosPorPagina); var np=currentPage+dir; if (np>=1 && np<=tp) { currentPage=np; renderizarJogos(); window.scrollTo({top:0,behavior:'smooth'}); } }
+
+async function toggleFavorito(nome, tid, el) { if (!await validarDispositivoVinculado()) { fazerLogoutForcado('🔒 Dispositivo não autorizado'); return; } var fk=nome+'|'+tid, idx=favoritos.indexOf(fk); if (idx===-1) { favoritos.push(fk); el.classList.add('active'); showToast('❤️ Favoritado'); } else { favoritos.splice(idx,1); el.classList.remove('active'); showToast('💔 Removido'); } safeSetItem('ps4_favorites', favoritos); if (filtroAtual==='fav') filtrarJogos(); }
+
+function filtrarJogosPS2() { var tb=document.getElementById('search-ps2').value.toLowerCase().trim(); jogosFiltradosPS2=todosJogosPS2.filter(function(jogo) { var pf=false; switch(filtroAtualPS2) { case 'todos': pf=true; break; case 'fav': { var fk=jogo.nome+'|'+jogo.title_id; pf=favoritosPS2.indexOf(fk)!==-1; break; } case 'USA': pf=jogo.regiao==='USA'||jogo.regiao==='US'; break; case 'EUR': pf=jogo.regiao==='EUR'||jogo.regiao==='EU'; break; case 'PTBR': pf=jogo.isPTBR===true; break; default: pf=true; } if (pf && tb) pf=verificarCorrespondencia(jogo, tb); return pf; }); currentPagePS2=1; renderizarJogosPS2(); }
+function mudarFiltroPS2(nf, el) { var btns=document.querySelectorAll('#tab-ps2 .filter-btn'); for (var i=0;i<btns.length;i++) btns[i].classList.remove('active'); el.classList.add('active'); filtroAtualPS2=nf; filtrarJogosPS2(); }
+function mudarPaginaPS2(dir) { var tp=Math.ceil(jogosFiltradosPS2.length/jogosPorPagina); var np=currentPagePS2+dir; if (np>=1 && np<=tp) { currentPagePS2=np; renderizarJogosPS2(); window.scrollTo({top:0,behavior:'smooth'}); } }
+function toggleFavoritoPS2(nome, tid, el) { var fk=nome+'|'+tid, idx=favoritosPS2.indexOf(fk); if (idx===-1) { favoritosPS2.push(fk); el.classList.add('active'); showToast('❤️ Favoritado'); } else { favoritosPS2.splice(idx,1); el.classList.remove('active'); showToast('💔 Removido'); } safeSetItem('ps2_favorites', favoritosPS2); if (filtroAtualPS2==='fav') filtrarJogosPS2(); }
+
+function abrirModalJogoPS2(nome, tid) { var j=todosJogosPS2.find(function(x){ return x.nome===nome && x.title_id===tid; }); if (!j) j=todosJogosPS2.find(function(x){ return x.nome===nome; }); if (!j) return; jogoAtual=j; var fk=j.nome+'|'+j.title_id, isF=favoritosPS2.indexOf(fk)!==-1, mc=document.getElementById('modalContent'); mc.innerHTML='<div style="max-width:500px;margin:0 auto;"><div style="text-align:center;margin-bottom:20px;"><img src="'+j.capa+'" alt="'+j.nome+'" style="width:100%;max-width:280px;border-radius:20px;border:2px solid var(--premium-border);" onerror="this.src=\'https://via.placeholder.com/300x400/1a1a1a/d4a745?text=PS2\'"></div><h2 style="color:var(--premium-text-bright);font-size:18px;margin-bottom:10px;text-align:center;">'+j.nome+'</h2><div style="display:flex;justify-content:center;gap:10px;margin-bottom:20px;"><button class="control-btn '+(isF?'active':'')+'" onclick="toggleFavoritoPS2(\''+esc(j.nome)+'\',\''+esc(j.title_id)+'\',this)" style="background:'+(isF?'#ec4899':'rgba(212,167,69,0.05)')+'"><i class="fas fa-heart"></i></button></div><div style="background:#1a1a1a;border-radius:16px;padding:15px;margin-bottom:20px;border:1px solid var(--premium-border);"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"><div style="text-align:center;"><div style="color:#8a8278;font-size:10px;">REGIÃO</div><div style="color:#d4a745;font-weight:700;">'+j.regiao+'</div></div><div style="text-align:center;"><div style="color:#8a8278;font-size:10px;">TAMANHO</div><div style="color:#d4a745;font-weight:700;">'+j.tamanho+'</div></div><div style="text-align:center;"><div style="color:#8a8278;font-size:10px;">TITLE ID</div><div style="color:var(--premium-text-bright);font-weight:700;">'+j.title_id+'</div></div><div style="text-align:center;"><div style="color:#8a8278;font-size:10px;">PLATAFORMA</div><div style="color:#10b981;font-weight:700;">PS2 CLASSIC</div></div></div></div><div style="background:#1a1a1a;border-radius:12px;padding:12px;border:1px solid var(--premium-border);"><h3 style="color:#d4a745;font-size:14px;margin-bottom:10px;"><i class="fas fa-crown"></i> INSTALAR NO PS4</h3><button class="install-btn install-btn-ps4" onclick="enviarParaPS4Unico(\''+esc(j.url)+'\',\''+esc(j.nome)+'\',\''+esc(j.capa)+'\')"><i class="fab fa-playstation"></i> ENVIAR PARA PS4</button></div></div>'; document.getElementById('gameModal').style.display='block'; restaurarScroll(); }
+
+function abrirModalJogo(nome, tid) { var j=todosJogos.find(function(x){ return x.nome===nome && x.title_id===tid; }); if (!j) j=todosJogos.find(function(x){ return x.nome===nome; }); if (!j) return; jogoAtual=j; var fk=j.nome+'|'+j.title_id, isF=favoritos.indexOf(fk)!==-1, mc=document.getElementById('modalContent'), sendSection = construirSecaoEnvio(j); var html='<div style="max-width:500px;margin:0 auto;"><div style="text-align:center;margin-bottom:20px;"><img src="'+j.capa+'" alt="'+j.nome+'" style="width:100%;max-width:280px;border-radius:20px;border:2px solid var(--premium-border);" onerror="this.src=\'https://via.placeholder.com/300x400/1a1a1a/d4a745?text=PS4\'"></div><h2 style="color:var(--premium-text-bright);font-size:18px;margin-bottom:10px;text-align:center;">'+j.nome+'</h2><div style="display:flex;justify-content:center;gap:10px;margin-bottom:20px;"><button class="control-btn '+(isF?'active':'')+'" onclick="toggleFavorito(\''+esc(j.nome)+'\',\''+esc(j.title_id)+'\',this)" style="background:'+(isF?'#ec4899':'rgba(212,167,69,0.05)')+'"><i class="fas fa-heart"></i></button></div><div style="background:#1a1a1a;border-radius:16px;padding:15px;margin-bottom:15px;border:1px solid var(--premium-border);"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"><div style="text-align:center;"><div style="color:#8a8278;font-size:10px;">REGIÃO</div><div style="color:#d4a745;font-weight:700;">'+j.regiao+'</div></div><div style="text-align:center;"><div style="color:#8a8278;font-size:10px;">TAMANHO</div><div style="color:#d4a745;font-weight:700;">'+j.tamanho+'</div></div><div style="text-align:center;"><div style="color:#8a8278;font-size:10px;">TITLE ID</div><div style="color:var(--premium-text-bright);font-weight:700;">'+j.title_id+'</div></div><div style="text-align:center;"><div style="color:#8a8278;font-size:10px;">VERSÃO BASE</div><div style="color:#10b981;font-weight:700;">v'+j.versao+'</div></div></div></div><div style="background:linear-gradient(145deg,#1a1a1a,#0a0a0a);border-radius:16px;padding:15px;border:1px solid var(--premium-border);"><h3 style="color:#d4a745;font-size:14px;margin-bottom:12px;display:flex;align-items:center;gap:8px;"><i class="fas fa-crown"></i> ENVIAR PARA PS4</h3>'+sendSection+'</div></div>'; mc.innerHTML=html; document.getElementById('gameModal').style.display='block'; restaurarScroll(); }
+
+function construirSecaoEnvio(jogo) { var html = '', hasUpdates = jogo.updates && jogo.updates.length > 0; html += '<div class="send-select-row selected" id="row-base"><input type="checkbox" id="chk-base" checked onchange="atualizarSelecaoEnvio()"><div class="send-select-info"><div class="send-select-label"><i class="fas fa-gamepad" style="color:#d4a745;margin-right:4px;"></i> JOGO BASE</div><div class="send-select-detail">v'+jogo.versao+' • '+jogo.tamanho+'</div></div><button class="send-select-btn send-select-btn-ps4" onclick="event.stopPropagation(); enviarParaPS4Unico(\''+esc(jogo.url)+'\',\''+esc(jogo.nome)+'\',\''+esc(jogo.capa)+'\')" title="Enviar apenas este"><i class="fas fa-paper-plane"></i></button></div>'; if (hasUpdates) { for (var u=0; u<jogo.updates.length; u++) { var upd = jogo.updates[u], uid = 'upd-'+u; html += '<div class="send-select-row" id="row-'+uid+'"><input type="checkbox" id="chk-'+uid+'" onchange="atualizarSelecaoEnvio()"><div class="send-select-info"><div class="send-select-label"><i class="fas fa-sync-alt" style="color:#10b981;margin-right:4px;"></i> UPDATE v'+upd.versao+'</div><div class="send-select-detail">'+upd.tamanho+'</div></div><button class="send-select-btn send-select-btn-ps4" onclick="event.stopPropagation(); enviarParaPS4Unico(\''+esc(upd.url)+'\',\''+esc(upd.nome)+'\',\''+esc(jogo.capa)+'\')" title="Enviar apenas este update"><i class="fas fa-paper-plane"></i></button></div>'; } } html += '<button class="send-select-btn-all has-selected" id="btnEnviarSelecionados" onclick="enviarSelecionados()"><i class="fas fa-layer-group"></i> ENVIAR SELECIONADOS (1)</button>'; if (hasUpdates) { html += '<div style="text-align:center;margin-top:8px;color:#8a8278;font-size:10px;"><i class="fas fa-info-circle"></i> A base é enviada primeiro, depois as updates em sequência.</div>'; } return html; }
+
+function atualizarSelecaoEnvio() { var chkBase = document.getElementById('chk-base'), rowBase = document.getElementById('row-base'); if (chkBase && rowBase) { if (chkBase.checked) rowBase.classList.add('selected'); else rowBase.classList.remove('selected'); } var jogo = jogoAtual; if (jogo && jogo.updates) { for (var u=0; u<jogo.updates.length; u++) { var uid = 'upd-'+u, chk = document.getElementById('chk-'+uid), row = document.getElementById('row-'+uid); if (chk && row) { if (chk.checked) row.classList.add('selected'); else row.classList.remove('selected'); } } } var total = 0; if (chkBase && chkBase.checked) total++; if (jogo && jogo.updates) { for (var u=0; u<jogo.updates.length; u++) { var c = document.getElementById('chk-upd-'+u); if (c && c.checked) total++; } } var btn = document.getElementById('btnEnviarSelecionados'); if (btn) { btn.innerHTML = '<i class="fas fa-layer-group"></i> ENVIAR SELECIONADOS ('+total+')'; if (total === 0) { btn.className = 'send-select-btn-all no-selected'; btn.onclick = null; } else { btn.className = 'send-select-btn-all has-selected'; btn.onclick = enviarSelecionados; } } }
+
+function obterSelecionados() { var jogo = jogoAtual; if (!jogo) return []; var itens = []; var chkBase = document.getElementById('chk-base'); if (chkBase && chkBase.checked) { itens.push({ url: jogo.url, nome: jogo.nome, capa: jogo.capa, label: 'JOGO BASE v'+jogo.versao }); } if (jogo.updates) { for (var u=0; u<jogo.updates.length; u++) { var c = document.getElementById('chk-upd-'+u); if (c && c.checked) { itens.push({ url: jogo.updates[u].url, nome: jogo.updates[u].nome, capa: jogo.capa, label: 'UPDATE v'+jogo.updates[u].versao }); } } } return itens; }
+
+function enviarSelecionados() { if (!ps4Config.ip || !ps4Config.port) { showToast('⚙️ Configure o IP para enviar'); fecharModal(); abrirInstaladorPS4(); return; } var itens = obterSelecionados(); if (itens.length === 0) { showToast('⚠️ Selecione ao menos um item'); return; } fecharModal(); abrirTelaProgressoMulti(itens); }
+
+async function enviarParaPS4Unico(pkgUrl, nome, capa) { if (!await validarDispositivoVinculado()) { fazerLogoutForcado('🔒 Dispositivo não autorizado'); return; } capa = capa || ''; if (!ps4Config.ip || !ps4Config.port) { fecharModal(); pendingPkgUrl = pkgUrl; pendingNomeJogo = nome; pendingCapaJogo = capa; showToast('⚙️ Configure o IP para enviar'); abrirInstaladorPS4(); return; } fecharModal(); abrirTelaProgressoMulti([{url: pkgUrl, nome: nome, capa: capa, label: nome}]); }
+
+var progressoFila = [], progressoIntervalo = null;
+
+function abrirTelaProgressoMulti(itens) { progressoFila = itens; var modal = document.getElementById('installProgressModal'), title = document.getElementById('progressTitle'), cover = document.getElementById('progressCover'), iconC = document.getElementById('progressIconContainer'), closeBtn = document.getElementById('progressCloseBtn'), barFill = document.getElementById('progressBarFill'), percent = document.getElementById('progressPercent'), status = document.getElementById('progressStatus'), queueDiv = document.getElementById('progressQueue'); var primeiro = itens[0]; title.textContent = primeiro.nome; cover.src = primeiro.capa || 'https://via.placeholder.com/300x400?text=PS4'; iconC.innerHTML = '<i class="fas fa-spinner icon-loading" style="font-size:48px;"></i>'; closeBtn.style.display = 'none'; barFill.style.width = '0%'; percent.textContent = '0%'; status.textContent = 'Enviando: ' + primeiro.label; status.style.color = '#8a8278'; if (itens.length > 1) { var qhtml = '<div class="install-progress-queue-title"><i class="fas fa-list-ol"></i> FILA DE ENVIO ('+itens.length+' itens)</div>'; for (var i=0; i<itens.length; i++) { var cls = i===0 ? 'active' : 'pending', ico = i===0 ? 'fa-spinner fa-spin' : 'fa-circle'; qhtml += '<div class="install-progress-queue-item '+cls+'" id="queue-item-'+i+'"><div class="queue-item-icon"><i class="fas '+ico+'"></i></div><div class="queue-item-text">'+itens[i].label+'</div></div>'; } queueDiv.innerHTML = qhtml; queueDiv.style.display = 'block'; } else { queueDiv.style.display = 'none'; } modal.style.display = 'block'; restaurarScroll(); processarItemFila(0); }
+
+function processarItemFila(index) { if (index >= progressoFila.length) { mostrarSucessoMulti(); return; } var item = progressoFila[index], status = document.getElementById('progressStatus'), percent = document.getElementById('progressPercent'), barFill = document.getElementById('progressBarFill'), title = document.getElementById('progressTitle'), cover = document.getElementById('progressCover'), iconC = document.getElementById('progressIconContainer'); title.textContent = item.nome; cover.src = item.capa || 'https://via.placeholder.com/300x400?text=PS4'; iconC.innerHTML = '<i class="fas fa-spinner icon-loading" style="font-size:48px;"></i>'; status.textContent = 'Enviando: ' + item.label; status.style.color = '#8a8278'; barFill.style.width = '0%'; percent.textContent = '0%'; atualizarFilaVisual(index); simularProgressoItem(function() { var urlHttp = converterParaHttp(item.url), xhr = new XMLHttpRequest(); xhr.open('POST', 'http://' + ps4Config.ip + ':' + ps4Config.port + '/api/install', true); xhr.setRequestHeader('Content-Type', 'application/json'); xhr.onload = function() { if (xhr.status >= 200 && xhr.status < 400) { registrarEnvio(urlHttp, 'PS4: ' + item.label); marcarItemFilaComoFeito(index); processarItemFila(index + 1); } else { mostrarErroMulti(); } }; xhr.onerror = function() { mostrarErroMulti(); }; xhr.send(JSON.stringify({ type: "direct", packages: [urlHttp] })); }); }
+
+function simularProgressoItem(callbackFinal) { var progress = 0, bar = document.getElementById('progressBarFill'), percentText = document.getElementById('progressPercent'), statusText = document.getElementById('progressStatus'); if (progressoIntervalo) clearInterval(progressoIntervalo); progressoIntervalo = setInterval(function() { var increment = Math.random() * 6 + 2; progress += increment; if (progress >= 100) { progress = 100; clearInterval(progressoIntervalo); progressoIntervalo = null; bar.style.width = '100%'; percentText.textContent = '100%'; statusText.textContent = 'Concluído!'; statusText.style.color = '#10b981'; setTimeout(function() { if (callbackFinal) callbackFinal(); }, 500); return; } bar.style.width = progress + '%'; percentText.textContent = Math.floor(progress) + '%'; if (progress < 30) statusText.textContent = "Conectando ao PS4..."; else if (progress < 60) statusText.textContent = "Enviando pacote..."; else if (progress < 90) statusText.textContent = "Instalando no sistema..."; else statusText.textContent = "Finalizando..."; }, 150); }
+
+function atualizarFilaVisual(indexAtivo) { for (var i=0; i<progressoFila.length; i++) { var el = document.getElementById('queue-item-'+i); if (!el) continue; if (i < indexAtivo) { el.className = 'install-progress-queue-item done'; el.querySelector('.queue-item-icon').innerHTML = '<i class="fas fa-check-circle" style="color:#10b981;"></i>'; el.querySelector('.queue-item-text').className = 'queue-item-text done'; } else if (i === indexAtivo) { el.className = 'install-progress-queue-item active'; el.querySelector('.queue-item-icon').innerHTML = '<i class="fas fa-spinner fa-spin" style="color:#d4a745;"></i>'; el.querySelector('.queue-item-text').className = 'queue-item-text active'; } else { el.className = 'install-progress-queue-item pending'; el.querySelector('.queue-item-icon').innerHTML = '<i class="fas fa-circle" style="color:#475569;"></i>'; el.querySelector('.queue-item-text').className = 'queue-item-text'; } } }
+
+function marcarItemFilaComoFeito(index) { var el = document.getElementById('queue-item-'+index); if (el) { el.className = 'install-progress-queue-item done'; el.querySelector('.queue-item-icon').innerHTML = '<i class="fas fa-check-circle" style="color:#10b981;"></i>'; el.querySelector('.queue-item-text').className = 'queue-item-text done'; } }
+
+function mostrarSucessoMulti() { var iconC = document.getElementById('progressIconContainer'), status = document.getElementById('progressStatus'), closeBtn = document.getElementById('progressCloseBtn'), percent = document.getElementById('progressPercent'), barFill = document.getElementById('progressBarFill'); iconC.innerHTML = '<i class="fas fa-check-circle icon-success" style="font-size:60px;"></i>'; status.textContent = progressoFila.length > 1 ? progressoFila.length + ' itens enviados com sucesso!' : 'Enviado com sucesso!'; status.style.color = '#10b981'; barFill.style.width = '100%'; percent.textContent = '100%'; closeBtn.style.display = 'inline-flex'; closeBtn.innerHTML = '<i class="fas fa-check"></i> CONCLUÍDO'; for (var i=0; i<progressoFila.length; i++) { var el = document.getElementById('queue-item-'+i); if (el) { el.className = 'install-progress-queue-item done'; el.querySelector('.queue-item-icon').innerHTML = '<i class="fas fa-check-circle" style="color:#10b981;"></i>'; el.querySelector('.queue-item-text').className = 'queue-item-text done'; } } }
+
+function mostrarErroMulti() { var iconC = document.getElementById('progressIconContainer'), status = document.getElementById('progressStatus'), closeBtn = document.getElementById('progressCloseBtn'); iconC.innerHTML = '<i class="fas fa-times-circle icon-error" style="font-size:60px;"></i>'; status.textContent = 'Falha ao enviar para o PS4.'; status.style.color = '#ef4444'; closeBtn.style.display = 'inline-flex'; closeBtn.innerHTML = '<i class="fas fa-times"></i> FECHAR'; }
+
+function fecharProgresso() { document.getElementById('installProgressModal').style.display = 'none'; restaurarScroll(); if (progressoIntervalo) { clearInterval(progressoIntervalo); progressoIntervalo = null; } }
+function fecharModal() { document.getElementById('gameModal').style.display = 'none'; restaurarScroll(); jogoAtual = null; }
+function abrirInstaladorPS4() { document.getElementById('ps4InstallerModal').style.display = 'block'; }
+function fecharInstaladorPS4() { document.getElementById('ps4InstallerModal').style.display = 'none'; restaurarScroll(); }
+function abrirMenuConfiguracoes() { atualizarInfoUsuarioNoMenu(); document.getElementById('settingsMenuModal').style.display = 'block'; }
+function fecharMenuConfiguracoes() { document.getElementById('settingsMenuModal').style.display = 'none'; restaurarScroll(); }
+function carregarConfigPS4() { if (ps4Config.ip) { var el = document.getElementById('currentIp'); if (el) el.textContent = ps4Config.ip; var el2 = document.getElementById('ps4Ip'); if (el2) el2.value = ps4Config.ip; } }
+
+async function salvarConfigPS4() { if (!await validarDispositivoVinculado()) { fazerLogoutForcado('🔒 Dispositivo não autorizado'); return; } var ip = document.getElementById('ps4Ip').value.trim(), port = '12801'; if (!ip) { showToast('⚠️ Digite o IP'); return; } if (!/^(\d{1,3}\.){3}\d{1,3}$/.test(ip)) { showToast('❌ IP inválido'); return; } ps4Config.ip = ip; ps4Config.port = port; safeSetItem('ps4_config', ps4Config); document.getElementById('currentIp').textContent = ip; showToast('✅ Configuração salva!'); if (pendingPkgUrl && pendingNomeJogo) { var url=pendingPkgUrl, nome=pendingNomeJogo, capa=pendingCapaJogo||''; pendingPkgUrl=null; pendingNomeJogo=null; pendingCapaJogo=null; fecharInstaladorPS4(); enviarParaPS4Unico(url, nome, capa); } else { fecharInstaladorPS4(); } }
+
+function testarConexaoPS4() { var ip = document.getElementById('ps4Ip').value.trim(); if (!ip) { showToast('⚠️ Digite o IP'); return; } var sd = document.getElementById('ps4Status'); sd.style.display='block'; sd.className='ps4-status'; sd.innerHTML='<i class="fas fa-spinner fa-spin"></i> Testando...'; var xhr = new XMLHttpRequest(); xhr.open('HEAD', 'http://'+ip+':12801/favicon.ico', true); xhr.timeout = 5000; xhr.onload = function() { sd.className='ps4-status success'; sd.innerHTML='<i class="fas fa-check-circle"></i> Conexão OK!'; showToast('✅ PS4 conectado!'); }; xhr.onerror = function() { sd.className='ps4-status error'; sd.innerHTML='<i class="fas fa-times-circle"></i> Falha na conexão'; showToast('❌ Falha na conexão'); }; xhr.ontimeout = function() { sd.className='ps4-status error'; sd.innerHTML='<i class="fas fa-times-circle"></i> Timeout'; showToast('❌ Timeout'); }; xhr.send(); }
+
+function enviarLinkManualPS4() { var link = document.getElementById('ps4ManualLink').value.trim(), ip = document.getElementById('ps4Ip').value.trim() || ps4Config.ip; if (!link) { showToast('⚠️ Cole um link'); return; } if (!ip) { showToast('❌ Configure o PS4'); abrirInstaladorPS4(); return; } var linkHttp = converterParaHttp(link); showToast('📤 Enviando...'); var xhr = new XMLHttpRequest(); xhr.open('POST', 'http://'+ip+':12801/api/install', true); xhr.setRequestHeader('Content-Type', 'application/json'); xhr.onload = function() { if (xhr.status>=200 && xhr.status<400) { showToast('✅ Enviado para PS4!'); registrarEnvio(linkHttp, 'Manual: '+link.split('/').pop()); document.getElementById('ps4ManualLink').value=''; } else { showToast('❌ Falha ao enviar'); } }; xhr.onerror = function() { showToast('❌ Falha ao enviar'); }; xhr.send(JSON.stringify({type:"direct", packages:[linkHttp]})); }
+
+function abrirHistorico() { if (historicoEnvios.length===0) { showToast('📭 Histórico vazio'); return; } var h=''; for (var i=0;i<Math.min(historicoEnvios.length,20);i++) { var item=historicoEnvios[i]; h+='<div style="background:#1a1a1a;border-radius:10px;padding:10px;margin-bottom:6px;border:1px solid var(--premium-border);"><div style="display:flex;justify-content:space-between;"><span style="font-weight:bold;color:var(--premium-text-bright);font-size:12px;">'+item.nome+'</span><span style="color:#8a8278;font-size:9px;">'+item.data+'</span></div></div>'; } abrirModalPersonalizado('<div><h2 style="color:var(--premium-gold);margin-bottom:15px;font-size:18px;">Histórico ('+historicoEnvios.length+')</h2><div style="max-height:350px;overflow-y:auto;">'+h+'</div><button class="install-btn" onclick="limparHistorico()" style="margin-top:15px;background:#dc2626;color:#fff;"><i class="fas fa-trash"></i> LIMPAR</button></div>'); }
+
+function abrirModalPersonalizado(conteudo) { var m=document.getElementById('modalPersonalizado'); if (!m) { m=document.createElement('div'); m.id='modalPersonalizado'; m.className='ps4-installer-modal'; m.innerHTML='<button class="modal-close" onclick="fecharModalPersonalizado()"><i class="fas fa-times"></i></button><div class="modal-content-wrapper" id="modalPersonalizadoContent"></div>'; document.body.appendChild(m); } document.getElementById('modalPersonalizadoContent').innerHTML=conteudo; m.style.display='block'; restaurarScroll(); }
+function fecharModalPersonalizado() { var m=document.getElementById('modalPersonalizado'); if (m) { m.style.display='none'; restaurarScroll(); } }
+function limparHistorico() { customConfirmFn('Limpar histórico de envios?', function(ok) { if (ok) { historicoEnvios=[]; safeSetItem('ps4_send_history', historicoEnvios); showToast('🗑️ Histórico limpo'); fecharModalPersonalizado(); } }, 'danger'); }
+function abrirInfo() { document.getElementById('infoModal').style.display='block'; }
+function fecharInfo() { document.getElementById('infoModal').style.display='none'; restaurarScroll(); }
+function mostrarErro(msg) { loadingScreen.innerHTML='<div style="text-align:center;padding:20px;"><i class="fas fa-exclamation-triangle" style="font-size:48px;color:#ef4444;margin-bottom:20px;"></i><h3 style="color:var(--premium-text-bright);">'+msg+'</h3><button class="install-btn install-btn-ps4" onclick="location.reload()" style="margin-top:20px;max-width:250px;margin-left:auto;margin-right:auto;"><i class="fas fa-redo"></i> Tentar Novamente</button></div>'; loadingScreen.style.display='flex'; }
+function mudarAba(aba) { var btns=document.querySelectorAll('.tab-btn'); for (var i=0;i<btns.length;i++) btns[i].classList.remove('active'); var tabs=document.querySelectorAll('.tab-content'); for (var i=0;i<tabs.length;i++) tabs[i].classList.remove('active'); if (aba==='ps4') { document.querySelector('.tab-btn:nth-child(1)').classList.add('active'); document.getElementById('tab-ps4').classList.add('active'); } else if (aba==='ps2') { document.querySelector('.tab-btn:nth-child(2)').classList.add('active'); document.getElementById('tab-ps2').classList.add('active'); if (!ps2Carregado) carregarJogosPS2(); } }
+function iniciarLoja() { carregarConfigPS4(); carregarJogos(); document.getElementById('search').addEventListener('input', filtrarJogos); document.getElementById('search-ps2').addEventListener('input', filtrarJogosPS2); if (usuarioAtual && usuarioAtual.nome) { showToast('✅ Bem-vindo, ' + usuarioAtual.nome + '!'); } }
+
+window.fazerLogin = fazerLogin; window.fazerRegistro = fazerRegistro; window.mostrarLogin = mostrarLogin; window.mostrarRegistro = mostrarRegistro; window.fazerLogout = fazerLogout; window.mudarFiltro = mudarFiltro; window.mudarSubFiltro = mudarSubFiltro; window.mudarPagina = mudarPagina; window.toggleFavorito = toggleFavorito; window.abrirModalJogo = abrirModalJogo; window.abrirModalJogoPS2 = abrirModalJogoPS2; window.enviarParaPS4Unico = enviarParaPS4Unico; window.fecharModal = fecharModal; window.fecharProgresso = fecharProgresso; window.abrirMenuConfiguracoes = abrirMenuConfiguracoes; window.fecharMenuConfiguracoes = fecharMenuConfiguracoes; window.abrirInstaladorPS4 = abrirInstaladorPS4; window.fecharInstaladorPS4 = fecharInstaladorPS4; window.salvarConfigPS4 = salvarConfigPS4; window.desvincularDispositivo = desvincularDispositivo; window.testarConexaoPS4 = testarConexaoPS4; window.enviarLinkManualPS4 = enviarLinkManualPS4; window.abrirHistorico = abrirHistorico; window.abrirInfo = abrirInfo; window.fecharInfo = fecharInfo; window.mudarAba = mudarAba; window.mudarFiltroPS2 = mudarFiltroPS2; window.mudarPaginaPS2 = mudarPaginaPS2; window.toggleFavoritoPS2 = toggleFavoritoPS2; window.carregarJogosPS2 = carregarJogosPS2; window.abrirModalRenovacao = abrirModalRenovacao; window.fecharModalRenovacao = fecharModalRenovacao; window.copiarChavePix = copiarChavePix; window.abrirWhatsAppRenovacao = abrirWhatsAppRenovacao;
+
+document.getElementById('loginSenha').addEventListener('keypress', function(e) { if (e.key === 'Enter') fazerLogin(); });
+document.getElementById('regSenha').addEventListener('keypress', function(e) { if (e.key === 'Enter') fazerRegistro(); });
+
+document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'visible' && usuarioAtual?.device_fingerprint) {
+        validarDispositivoVinculado().then(function(valido) { if (!valido) fazerLogoutForcado('🔒 Dispositivo não autorizado'); });
+    }
+});
+
+document.querySelectorAll('input').forEach(function(input) {
+    input.addEventListener('focus', function() {
+        if (window.innerWidth < 768) { this.style.fontSize = '16px'; }
+    });
+});
+
+window.addEventListener('load', function() {
+    restaurarScroll();
+    document.documentElement.style.overflowY = 'auto';
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    restaurarScroll();
+});
+
+if (!verificarSessao()) { document.getElementById('loginOverlay').style.display = 'flex'; }
+</script>
+</body>
+</html>
+
